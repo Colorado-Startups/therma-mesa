@@ -140,6 +140,8 @@ export function buildServer(data: OpenData): McpServer {
     async () => {
       if (!data.thermaMesa) return { ...text({ error: "geography unavailable" }), isError: true };
       const ring = data.loopFeature?.geometry.coordinates[0] ?? [];
+      const isClosed = ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1];
+      const vertexCount = isClosed ? ring.length - 1 : ring.length;
       let bbox: { minLon: number; maxLon: number; minLat: number; maxLat: number } | null = null;
       if (ring.length > 0) {
         let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
@@ -166,7 +168,7 @@ export function buildServer(data: OpenData): McpServer {
               method: data.loopFeature.properties.method,
               note: data.loopFeature.properties.note,
               sourceCommit: data.loopFeature.properties.source_commit,
-              vertexCount: ring.length,
+              vertexCount,
               bbox,
               cityPoints: data.loopFeature.properties.cityPoints,
               townPoints: data.loopFeature.properties.townPoints,

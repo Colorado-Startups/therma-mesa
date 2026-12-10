@@ -15,6 +15,8 @@ const px = (lon: number) => PAD + ((lon - MIN_LON) / (MAX_LON - MIN_LON)) * (W -
 const py = (lat: number) => H - PAD - ((lat - MIN_LAT) / (MAX_LAT - MIN_LAT)) * (H - PAD * 2);
 
 const ring = THERMA_MESA_LOOP.geometry.coordinates[0];
+const isClosed = ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1];
+const vertexCount = isClosed ? ring.length - 1 : ring.length;
 const loopPath =
   ring
     .map(([lon, lat], idx) => `${idx === 0 ? "M" : "L"} ${px(lon).toFixed(2)} ${py(lat).toFixed(2)}`)
@@ -39,7 +41,8 @@ const keyPoints = [
     <title id="corridor-map-title">Therma Mesa Southwest Colorado Corridor Map</title>
     <desc id="corridor-map-desc">
       Census road-traced {THERMA_MESA.geography.areaSqMi} sq mi loop ({THERMA_MESA.geography.roads.length} corridors,{" "}
-      {ring.length} vertices) enclosing Durango, Bayfield, and Florida Mesa, plus Pagosa Springs and Telluride.
+      {vertexCount} unique vertices) spanning from Durango toward Bayfield along US-160 and CR 516, with Florida Mesa,
+      Animas Valley, Pagosa Springs, and Telluride marked.
     </desc>
 
     <rect x="0" y="0" width={W} height={H} rx="12" fill="#E8F9E7" stroke="#001970" stroke-width="2" />

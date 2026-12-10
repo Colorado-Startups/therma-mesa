@@ -91,7 +91,7 @@ describe("Worker /mcp endpoint", () => {
         expect(d.geography.areaSqMi).toBe(82);
         expect(d.geography.vsSiliconValley).toBe(0.86);
         expect(d.geography.roads.length).toBe(10);
-        expect(d.boundaryLoop.vertexCount).toBe(267);
+        expect(d.boundaryLoop.vertexCount).toBe(266);
         expect(d.boundaryLoop.coordinates.length).toBe(267);
       }],
       ["list_anchors", { category: "geothermal" }, (d) => expect(d.total).toBeGreaterThanOrEqual(2)],

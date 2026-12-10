@@ -5,6 +5,8 @@ import { ANCHORS } from "../../lib/anchors";
 import { CORRIDOR_PLACES, loopBounds, rankBadge, THERMA_MESA, THERMA_MESA_LOOP } from "../../lib/region";
 
 const ring = THERMA_MESA_LOOP.geometry.coordinates[0];
+const isClosed = ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1];
+const vertexCount = isClosed ? ring.length - 1 : ring.length;
 const bounds = loopBounds(ring);
 ---
 <Base
@@ -35,7 +37,7 @@ const bounds = loopBounds(ring);
         <p class="tm-kpi__label">Compared to Silicon Valley</p>
       </div>
       <div class="tm-kpi">
-        <p class="tm-kpi__value">{ring.length}</p>
+        <p class="tm-kpi__value">{vertexCount}</p>
         <p class="tm-kpi__label">Polygon vertices</p>
       </div>
     </div>
