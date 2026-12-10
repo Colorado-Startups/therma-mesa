@@ -57,7 +57,7 @@ export function dataIndexJson(): string {
     { path: "/data/cs-regions.json", mediaType: "application/json", description: "Synced Colorado Startups regions payload", body: csRegionsJson() },
     { path: "/data/anchors.json", mediaType: "application/json", description: "Verified Southwest Colorado geothermal, aerospace, solar and ecosystem anchors", body: anchorsJson() },
     { path: "/data/orgs.json", mediaType: "application/json", description: "Regional startups, investors, non-investor resources and anchors directory", body: orgsJson() },
-    { path: "/data/map.geojson", mediaType: "application/geo+json", description: "Exact Census road-traced Therma Mesa boundary loop polygon and city points (website@7416a6bf)", body: mapGeoJson() },
+    { path: "/data/map.geojson", mediaType: "application/geo+json", description: `Exact Census road-traced Therma Mesa boundary loop polygon and city points (website@${THERMA_MESA_LOOP_COLLECTION.features[0].properties.source_commit.slice(0, 8)})`, body: mapGeoJson() },
   ].map(({ path, mediaType, description, body }) => ({
     path,
     url: `${SITE}${path}`,
