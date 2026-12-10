@@ -1,0 +1,58 @@
+name: sync-cs-data
+
+on:
+  schedule:
+    - cron: "31 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-cs-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Fetch Colorado Startups regions data
+        run: |
+          mkdir -p data
+          curl -fsSL https://coloradostartups.org/data/regions.json | python3 -c "import json, sys; json.dump(json.load(sys.stdin), sys.stdout, indent=2); print()" > data/cs-regions.json
+
+      - name: Open signed-off pull request if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/cs-regions.json && [ -z "$(git ls-files --others --exclude-standard -- data/cs-regions.json)" ]; then
+            echo "No changes in data/cs-regions.json."
+            exit 0
+          fi
+
+          open_sync=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("chore/sync-cs-data"))] | length')
+          if [ "$open_sync" -gt 0 ]; then
+            echo "An open sync PR already exists."
+            exit 0
+          fi
+
+          BRANCH="chore/sync-cs-data-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/cs-regions.json
+          git commit -s -m "chore(data): sync Colorado Startups regions data"
+          git push origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(data): sync Colorado Startups regions data" \
+            --body "Automated daily sync from https://coloradostartups.org/data/regions.json into data/cs-regions.json."
