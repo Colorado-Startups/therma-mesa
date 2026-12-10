@@ -11,7 +11,7 @@ const bounds = loopBounds(ring);
 ---
 <Base
   title="Map | Therma Mesa"
-  description="Census road-traced 82 sq mi boundary loop, 10 corridors, core cities, and Southwest Colorado anchor coordinates for Therma Mesa."
+  description={`Census road-traced ${THERMA_MESA.geography.areaSqMi} sq mi boundary loop, ${THERMA_MESA.geography.roads.length} corridors, core cities, and Southwest Colorado anchor coordinates for Therma Mesa.`}
 >
   <h1>Therma Mesa corridor map</h1>
   <p>
@@ -22,7 +22,7 @@ const bounds = loopBounds(ring);
   <CorridorMap />
 
   <section class="tm-band" aria-labelledby="footprint-title">
-    <h2 id="footprint-title">Boundary loop and 10 corridors</h2>
+    <h2 id="footprint-title">Boundary loop and {THERMA_MESA.geography.roads.length} corridors</h2>
     <div class="tm-kpi-grid">
       <div class="tm-kpi">
         <p class="tm-kpi__value">{THERMA_MESA.geography.areaSqMi} sq mi</p>

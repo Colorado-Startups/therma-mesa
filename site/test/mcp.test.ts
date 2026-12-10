@@ -88,11 +88,11 @@ describe("Worker /mcp endpoint", () => {
       ["region_geography", {}, (d) => {
         expect(d.cities).toEqual(["Durango", "Bayfield"]);
         expect(d.nearby).toContain("Pagosa Springs");
-        expect(d.geography.areaSqMi).toBe(82);
-        expect(d.geography.vsSiliconValley).toBe(0.86);
-        expect(d.geography.roads.length).toBe(10);
-        expect(d.boundaryLoop.vertexCount).toBe(266);
-        expect(d.boundaryLoop.coordinates.length).toBe(267);
+        expect(d.geography.areaSqMi).toBe(71);
+        expect(d.geography.vsSiliconValley).toBe(0.75);
+        expect(d.geography.roads.length).toBe(7);
+        expect(d.boundaryLoop.vertexCount).toBe(220);
+        expect(d.boundaryLoop.coordinates.length).toBe(221);
       }],
       ["list_anchors", { category: "geothermal" }, (d) => expect(d.total).toBeGreaterThanOrEqual(2)],
       ["get_anchor", { id: "florida-mesa-geothermal" }, (d) => expect(d.corridor).toBe("Florida Mesa")],
