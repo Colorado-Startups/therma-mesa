@@ -19,6 +19,7 @@ const footerLines = () => [
   item("Regions sync", "/data/cs-regions.json", "Colorado Startups statewide regions payload"),
   item("Anchors", "/data/anchors.json", "Southwest Colorado geothermal, aerospace and ecosystem anchors"),
   item("Organisations", "/data/orgs.json", "startups, investors, resources and anchors"),
+  item("Boundary loop", "/data/map.geojson", "Census road-traced GeoJSON polygon"),
   item("llms.txt", "/llms.txt", "site map for language models"),
   "",
   `Licence: CC0 1.0 for original content. Source: ${REPO}.`,

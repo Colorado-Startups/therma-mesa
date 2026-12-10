@@ -16,6 +16,7 @@ export function llmsTxt(): string {
     link("cs-regions.json", url("/data/cs-regions.json"), "application/json, Colorado Startups statewide regions payload"),
     link("anchors.json", url("/data/anchors.json"), "application/json, verified Southwest Colorado anchors"),
     link("orgs.json", url("/data/orgs.json"), "application/json, regional startups, investors, resources and anchors"),
+    link("map.geojson", url("/data/map.geojson"), "application/geo+json, Census road-traced Therma Mesa boundary loop"),
   ];
 
   const tools = [

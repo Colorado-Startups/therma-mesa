@@ -17,6 +17,7 @@ const SITE_HOSTS = ["thermamesa.co", "www.thermamesa.co"];
 const EMPTY: OpenData = {
   regions: [],
   thermaMesa: null,
+  loopFeature: null,
   anchors: [],
   orgs: [],
   indexFiles: [],
@@ -38,15 +39,18 @@ export function loadData(assets: Assets | undefined): Promise<OpenData> {
     readJson(assets, "/data/anchors.json"),
     readJson(assets, "/data/orgs.json"),
     readJson(assets, "/data/index.json"),
+    readJson(assets, "/data/map.geojson").catch(() => null),
   ])
-    .then(([regions, anchorsDoc, orgsDoc, indexDoc]) => {
+    .then(([regions, anchorsDoc, orgsDoc, indexDoc, mapDoc]) => {
       if (!Array.isArray(regions) || !Array.isArray(anchorsDoc?.anchors) || !Array.isArray(orgsDoc?.orgs)) {
         throw new Error("/data/: unexpected shape");
       }
       const thermaMesa = regions.find((r: any) => r?.id === "therma-mesa") ?? null;
+      const loopFeature = Array.isArray(mapDoc?.features) ? (mapDoc.features[0] ?? null) : null;
       return {
         regions,
         thermaMesa,
+        loopFeature,
         anchors: anchorsDoc.anchors,
         orgs: orgsDoc.orgs,
         indexFiles: Array.isArray(indexDoc?.files) ? indexDoc.files : [],

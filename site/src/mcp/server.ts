@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod";
 import type { Anchor, AnchorCategory } from "../lib/anchors";
 import type { OrgKind, OrgRecord } from "../lib/orgs";
-import type { RegionEntry } from "../lib/region";
+import type { LoopFeature, RegionEntry } from "../lib/region";
 
 export const SERVER_NAME = "therma-mesa";
 export const SERVER_VERSION = "1.0.0";
@@ -27,6 +27,7 @@ export interface DataFileIndex {
 export interface OpenData {
   regions: RegionEntry[];
   thermaMesa: RegionEntry | null;
+  loopFeature: LoopFeature | null;
   anchors: Anchor[];
   orgs: OrgRecord[];
   indexFiles: DataFileIndex[];
@@ -138,12 +139,40 @@ export function buildServer(data: OpenData): McpServer {
     },
     async () => {
       if (!data.thermaMesa) return { ...text({ error: "geography unavailable" }), isError: true };
+      const ring = data.loopFeature?.geometry.coordinates[0] ?? [];
+      let bbox: { minLon: number; maxLon: number; minLat: number; maxLat: number } | null = null;
+      if (ring.length > 0) {
+        let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+        for (const [lon, lat] of ring) {
+          if (lon < minLon) minLon = lon;
+          if (lon > maxLon) maxLon = lon;
+          if (lat < minLat) minLat = lat;
+          if (lat > maxLat) maxLat = lat;
+        }
+        bbox = { minLon, maxLon, minLat, maxLat };
+      }
       return text({
         id: data.thermaMesa.id,
         cities: data.thermaMesa.cities,
         corridorPlaces: CORRIDOR_PLACES,
         nearby: data.thermaMesa.nearby,
         geography: data.thermaMesa.geography,
+        boundaryLoop: data.loopFeature
+          ? {
+              areaSqMi: data.loopFeature.properties.area_sq_mi,
+              spanMi: data.loopFeature.properties.span_mi,
+              vsSiliconValley: data.loopFeature.properties.vs_silicon_valley,
+              roads: data.loopFeature.properties.roads,
+              method: data.loopFeature.properties.method,
+              note: data.loopFeature.properties.note,
+              sourceCommit: data.loopFeature.properties.source_commit,
+              vertexCount: ring.length,
+              bbox,
+              cityPoints: data.loopFeature.properties.cityPoints,
+              townPoints: data.loopFeature.properties.townPoints,
+              coordinates: ring,
+            }
+          : null,
       });
     },
   );

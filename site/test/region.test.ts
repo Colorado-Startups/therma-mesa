@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { ANCHORS } from "../src/lib/anchors";
 import { aiClients } from "../src/lib/ai/connect";
-import { anchorsJson, csRegionsJson, dataIndexJson, orgsJson } from "../src/lib/data/build";
+import { anchorsJson, csRegionsJson, dataIndexJson, mapGeoJson, orgsJson } from "../src/lib/data/build";
 import { ORGS } from "../src/lib/orgs";
-import { ALL_REGIONS, fourWaySummary, rankBadge, THERMA_MESA } from "../src/lib/region";
+import { ALL_REGIONS, fourWaySummary, rankBadge, THERMA_MESA, THERMA_MESA_LOOP } from "../src/lib/region";
 
 describe("region data (cs-regions.json)", () => {
   it("loads therma-mesa dynamically from data/cs-regions.json", () => {
@@ -12,8 +12,13 @@ describe("region data (cs-regions.json)", () => {
     expect(THERMA_MESA.id).toBe("therma-mesa");
     expect(THERMA_MESA.cities).toEqual(["Durango", "Bayfield"]);
     expect(rankBadge()).toBe(`#${THERMA_MESA.activity.rank} of ${THERMA_MESA.activity.totalRegions}`);
-    expect(THERMA_MESA.geography.areaSqMi).toBeGreaterThan(0);
-    expect(THERMA_MESA.geography.areaSqMi).toBeLessThan(100);
+    expect(THERMA_MESA.geography.areaSqMi).toBe(82);
+    expect(THERMA_MESA.geography.spanMi).toBe(17.3);
+    expect(THERMA_MESA.geography.vsSiliconValley).toBe(0.86);
+    expect(THERMA_MESA.geography.roads.length).toBe(10);
+    expect(THERMA_MESA.geography.roads).toContain("Airport Rd and CR 309A");
+    expect(THERMA_MESA.nearby).toContain("Pagosa Springs");
+    expect(THERMA_MESA_LOOP.geometry.coordinates[0].length).toBe(267);
     const counts = fourWaySummary();
     expect(counts).toEqual([
       { label: "Startups", count: THERMA_MESA.counts.startups },
@@ -49,8 +54,9 @@ describe("region data (cs-regions.json)", () => {
       ["/data/cs-regions.json", csRegionsJson()],
       ["/data/anchors.json", anchorsJson()],
       ["/data/orgs.json", orgsJson()],
+      ["/data/map.geojson", mapGeoJson()],
     ]);
-    expect(index.files.length).toBe(3);
+    expect(index.files.length).toBe(4);
     for (const entry of index.files) {
       const body = map.get(entry.path)!;
       expect(entry.bytes).toBe(Buffer.byteLength(body, "utf8"));

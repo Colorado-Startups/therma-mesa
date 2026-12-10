@@ -75,6 +75,7 @@ describe("built dist/ routes and CSP hygiene", () => {
       "dist/data/cs-regions.json",
       "dist/data/anchors.json",
       "dist/data/orgs.json",
+      "dist/data/map.geojson",
       "dist/data/index.json",
       "dist/.well-known/api-catalog",
       "dist/.well-known/mcp/server-card.json",
@@ -86,7 +87,7 @@ describe("built dist/ routes and CSP hygiene", () => {
     }
 
     const files = readdirSync(dist, { recursive: true, encoding: "utf8" }).filter(
-      (f) => f.endsWith(".html") || f.endsWith(".md") || f.endsWith(".txt") || f.endsWith(".json"),
+      (f) => f.endsWith(".html") || f.endsWith(".md") || f.endsWith(".txt") || f.endsWith(".json") || f.endsWith(".geojson"),
     );
     for (const f of files) {
       const content = readFileSync(new URL(f, dist), "utf8");

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { ANCHORS } from "../anchors";
 import { ORGS } from "../orgs";
-import { ALL_REGIONS, THERMA_MESA } from "../region";
+import { ALL_REGIONS, THERMA_MESA, THERMA_MESA_LOOP_COLLECTION } from "../region";
 
 export const SITE = "https://thermamesa.co";
 export const REPO = "https://github.com/Colorado-Startups/therma-mesa";
@@ -48,11 +48,16 @@ export function orgsJson(): string {
   );
 }
 
+export function mapGeoJson(): string {
+  return JSON.stringify(THERMA_MESA_LOOP_COLLECTION, null, 2) + "\n";
+}
+
 export function dataIndexJson(): string {
   const files = [
     { path: "/data/cs-regions.json", mediaType: "application/json", description: "Synced Colorado Startups regions payload", body: csRegionsJson() },
     { path: "/data/anchors.json", mediaType: "application/json", description: "Verified Southwest Colorado geothermal, aerospace, solar and ecosystem anchors", body: anchorsJson() },
     { path: "/data/orgs.json", mediaType: "application/json", description: "Regional startups, investors, non-investor resources and anchors directory", body: orgsJson() },
+    { path: "/data/map.geojson", mediaType: "application/geo+json", description: "Exact Census road-traced Therma Mesa boundary loop polygon and city points (website@7416a6bf)", body: mapGeoJson() },
   ].map(({ path, mediaType, description, body }) => ({
     path,
     url: `${SITE}${path}`,

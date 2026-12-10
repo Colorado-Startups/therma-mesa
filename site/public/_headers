@@ -16,6 +16,9 @@ https://therma-mesa-site.coloradostartups.workers.dev/*
 /data/*
   Access-Control-Allow-Origin: *
 
+/*.geojson
+  Content-Type: application/geo+json; charset=utf-8
+
 /*.md
   Content-Type: text/markdown; charset=utf-8
 

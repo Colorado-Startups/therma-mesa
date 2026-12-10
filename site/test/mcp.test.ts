@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { anchorsJson, csRegionsJson, dataIndexJson, orgsJson } from "../src/lib/data/build";
+import { anchorsJson, csRegionsJson, dataIndexJson, mapGeoJson, orgsJson } from "../src/lib/data/build";
 import worker, { resetDataCache, type Env } from "../src/worker";
 
 const DATA_BODIES: Record<string, string> = {
@@ -7,6 +7,7 @@ const DATA_BODIES: Record<string, string> = {
   "/data/anchors.json": anchorsJson(),
   "/data/orgs.json": orgsJson(),
   "/data/index.json": dataIndexJson(),
+  "/data/map.geojson": mapGeoJson(),
 };
 
 const env: Env = {
@@ -84,7 +85,15 @@ describe("Worker /mcp endpoint", () => {
     const calls: Array<[string, Record<string, unknown>, (parsed: any) => void]> = [
       ["region_overview", {}, (d) => expect(d.id).toBe("therma-mesa")],
       ["region_counts", {}, (d) => expect(d.rankBadge).toMatch(/^#\d+ of \d+$/)],
-      ["region_geography", {}, (d) => expect(d.cities).toContain("Durango")],
+      ["region_geography", {}, (d) => {
+        expect(d.cities).toEqual(["Durango", "Bayfield"]);
+        expect(d.nearby).toContain("Pagosa Springs");
+        expect(d.geography.areaSqMi).toBe(82);
+        expect(d.geography.vsSiliconValley).toBe(0.86);
+        expect(d.geography.roads.length).toBe(10);
+        expect(d.boundaryLoop.vertexCount).toBe(267);
+        expect(d.boundaryLoop.coordinates.length).toBe(267);
+      }],
       ["list_anchors", { category: "geothermal" }, (d) => expect(d.total).toBeGreaterThanOrEqual(2)],
       ["get_anchor", { id: "florida-mesa-geothermal" }, (d) => expect(d.corridor).toBe("Florida Mesa")],
       ["search_orgs", { query: "Durango" }, (d) => expect(d.total).toBeGreaterThanOrEqual(5)],
@@ -95,7 +104,7 @@ describe("Worker /mcp endpoint", () => {
         expect(floridaMesa?.listedCount).toBeGreaterThanOrEqual(1);
       }],
       ["compare_regions", {}, (d) => expect(d.totalRegions).toBe(6)],
-      ["list_sources", {}, (d) => expect(d.datasets.length).toBe(3)],
+      ["list_sources", {}, (d) => expect(d.datasets.length).toBe(4)],
     ];
 
     let reqId = 10;

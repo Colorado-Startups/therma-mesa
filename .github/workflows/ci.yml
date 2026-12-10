@@ -34,7 +34,7 @@ jobs:
         files = subprocess.check_output(["git", "ls-files", "-z"], text=False).split(b"\0")
         paths = [pathlib.Path(p.decode("utf-8")) for p in files if p]
         errors = []
-        dash_suffixes = (".md", ".yml", ".yaml", ".json", ".astro", ".ts", ".js", ".mjs", ".css")
+        dash_suffixes = (".md", ".yml", ".yaml", ".json", ".geojson", ".astro", ".ts", ".js", ".mjs", ".css")
 
         for path in paths:
             if path.suffix in dash_suffixes:
@@ -43,7 +43,7 @@ jobs:
                     errors.append(f"{path}: contains em dash")
                 if "\u2013" in text:
                     errors.append(f"{path}: contains en dash")
-            if path.suffix == ".json":
+            if path.suffix in (".json", ".geojson"):
                 try:
                     json.loads(path.read_text(encoding="utf-8"))
                 except json.JSONDecodeError as exc:

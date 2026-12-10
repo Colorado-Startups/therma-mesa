@@ -2,11 +2,14 @@
 import CorridorMap from "../../components/CorridorMap.astro";
 import Base from "../../layouts/Base.astro";
 import { ANCHORS } from "../../lib/anchors";
-import { CORRIDOR_PLACES, rankBadge, THERMA_MESA } from "../../lib/region";
+import { CORRIDOR_PLACES, loopBounds, rankBadge, THERMA_MESA, THERMA_MESA_LOOP } from "../../lib/region";
+
+const ring = THERMA_MESA_LOOP.geometry.coordinates[0];
+const bounds = loopBounds(ring);
 ---
 <Base
   title="Map | Therma Mesa"
-  description="Footprint, boundary roads, core cities, and Southwest Colorado anchor coordinates for Therma Mesa."
+  description="Census road-traced 82 sq mi boundary loop, 10 corridors, core cities, and Southwest Colorado anchor coordinates for Therma Mesa."
 >
   <h1>Therma Mesa corridor map</h1>
   <p>
@@ -17,11 +20,11 @@ import { CORRIDOR_PLACES, rankBadge, THERMA_MESA } from "../../lib/region";
   <CorridorMap />
 
   <section class="tm-band" aria-labelledby="footprint-title">
-    <h2 id="footprint-title">Footprint and roads</h2>
+    <h2 id="footprint-title">Boundary loop and 10 corridors</h2>
     <div class="tm-kpi-grid">
       <div class="tm-kpi">
         <p class="tm-kpi__value">{THERMA_MESA.geography.areaSqMi} sq mi</p>
-        <p class="tm-kpi__label">Current loop area</p>
+        <p class="tm-kpi__label">Loop area ({THERMA_MESA.geography.roads.length} corridors)</p>
       </div>
       <div class="tm-kpi">
         <p class="tm-kpi__value">{THERMA_MESA.geography.spanMi} mi</p>
@@ -31,9 +34,19 @@ import { CORRIDOR_PLACES, rankBadge, THERMA_MESA } from "../../lib/region";
         <p class="tm-kpi__value">{THERMA_MESA.geography.vsSiliconValley}x</p>
         <p class="tm-kpi__label">Compared to Silicon Valley</p>
       </div>
+      <div class="tm-kpi">
+        <p class="tm-kpi__value">{ring.length}</p>
+        <p class="tm-kpi__label">Polygon vertices</p>
+      </div>
     </div>
     <p>
-      <strong>Boundary loop roads:</strong> {THERMA_MESA.geography.roads.join(", ")}.
+      <strong>{THERMA_MESA.geography.roads.length} boundary roads:</strong>{" "}
+      {THERMA_MESA.geography.roads.join(" · ")}.
+    </p>
+    <p>
+      <strong>Bounding box (WGS84):</strong> lon {bounds.minLon.toFixed(5)} to {bounds.maxLon.toFixed(5)}, lat{" "}
+      {bounds.minLat.toFixed(5)} to {bounds.maxLat.toFixed(5)}.{" "}
+      <a href="/data/map.geojson">Download GeoJSON loop</a> ({THERMA_MESA_LOOP.properties.note}).
     </p>
     <p>
       <strong>Nearby towns:</strong> {THERMA_MESA.nearby.join(", ")}.
