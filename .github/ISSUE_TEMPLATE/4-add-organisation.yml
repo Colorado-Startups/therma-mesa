@@ -1,0 +1,68 @@
+name: Add your organisation
+description: Put a startup, company, university, lab, institution, or community group on the Therma Mesa map.
+title: "[org] "
+labels: ["data"]
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each organisation on thermamesa.co needs one public source that says
+        what it does and where in Southwest Colorado it operates. A maintainer
+        checks the source before it goes live.
+  - type: input
+    id: name
+    attributes:
+      label: Organisation name
+      placeholder: Example San Juan Ventures
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Startups and companies
+        - Universities, labs, and institutions
+        - Community and ecosystem programs
+    validations: { required: true }
+  - type: dropdown
+    id: city
+    attributes:
+      label: City or town
+      options:
+        - Durango
+        - Bayfield
+        - Ignacio
+        - Pagosa Springs
+        - Cortez
+        - Telluride
+        - Silverton
+        - Ouray
+        - La Plata County
+        - Other (say which in the fact below)
+    validations: { required: true }
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://example.com
+    validations: { required: true }
+  - type: input
+    id: source-url
+    attributes:
+      label: Primary source URL
+      description: A public page that states the fact below. The organisation's own site is fine.
+      placeholder: https://example.com/about
+    validations: { required: true }
+  - type: input
+    id: fact
+    attributes:
+      label: One-line fact from that source
+      description: One sentence the source supports, in your own words.
+    validations: { required: true }
+  - type: input
+    id: read-date
+    attributes:
+      label: Date you read the source
+      placeholder: "2026-12-10"
+    validations: { required: true }

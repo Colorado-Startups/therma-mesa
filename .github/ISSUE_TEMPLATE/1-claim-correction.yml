@@ -1,0 +1,34 @@
+name: Claim correction
+description: A regional claim or data point is wrong, out of date, or now verifiable.
+title: "[claim] "
+labels: ["claims", "diligence"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when a fact or number on thermamesa.co or in the repo data
+        needs correction or a verified public source.
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      description: The page URL on thermamesa.co or file path in this repository.
+      placeholder: https://thermamesa.co/
+    validations: { required: true }
+  - type: dropdown
+    id: new-status
+    attributes:
+      label: Proposed new status
+      options: [verified, corrected, unverifiable]
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The public https source, with enough detail that a reader can follow it.
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes:
+      label: Corrected value, if the claim was wrong

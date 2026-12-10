@@ -1,0 +1,10 @@
+# Code owners for Therma Mesa.
+#
+# GitHub requests a review from the owner on every pull request that touches
+# these paths. Review is not a merge requirement: the required status checks
+# (ci / ci-ok and DCO) are, and every merge follows the house merging skill.
+
+* @paul-co-startups
+
+/.github/                         @paul-co-startups
+/SECURITY.md                      @paul-co-startups
