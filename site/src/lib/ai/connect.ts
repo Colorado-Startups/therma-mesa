@@ -77,7 +77,7 @@ export function aiClients(site: URL | string = "https://thermamesa.co"): AiClien
       name: "Devin Desktop",
       effort: "One command or config",
       command: `devin mcp add -s user ${SERVER} ${mcp}`,
-      configPath: "~/.config/devin/mcp.json",
+      configPath: "~/.config/devin/mcp_config.json",
       configJson: json({
         mcpServers: {
           [SERVER]: {

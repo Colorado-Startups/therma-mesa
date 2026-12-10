@@ -256,19 +256,25 @@ export function buildServer(data: OpenData): McpServer {
       annotations: READ_ONLY,
     },
     async () => {
-      const byCity = new Map<string, number>();
+      const byPlace = new Map<string, number>();
       for (const o of data.orgs) {
-        byCity.set(o.city, (byCity.get(o.city) ?? 0) + 1);
+        for (const place of new Set([o.city, o.corridor].filter(Boolean))) {
+          byPlace.set(place, (byPlace.get(place) ?? 0) + 1);
+        }
       }
       return text({
         coreCities: (data.thermaMesa?.cities ?? ["Durango", "Bayfield"]).map((name) => ({
           name,
-          listedCount: byCity.get(name) ?? 0,
+          listedCount: byPlace.get(name) ?? 0,
         })),
         corridorPlaces: CORRIDOR_PLACES,
+        corridorCounts: CORRIDOR_PLACES.map((name) => ({
+          name,
+          listedCount: byPlace.get(name) ?? 0,
+        })),
         nearby: (data.thermaMesa?.nearby ?? []).map((name) => ({
           name,
-          listedCount: byCity.get(name) ?? 0,
+          listedCount: byPlace.get(name) ?? 0,
         })),
       });
     },

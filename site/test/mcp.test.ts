@@ -89,7 +89,11 @@ describe("Worker /mcp endpoint", () => {
       ["get_anchor", { id: "florida-mesa-geothermal" }, (d) => expect(d.corridor).toBe("Florida Mesa")],
       ["search_orgs", { query: "Durango" }, (d) => expect(d.total).toBeGreaterThanOrEqual(5)],
       ["get_org", { id: "agile-space-industries" }, (d) => expect(d.city).toBe("Durango")],
-      ["list_cities", {}, (d) => expect(d.corridorPlaces).toContain("Pagosa Springs")],
+      ["list_cities", {}, (d) => {
+        expect(d.corridorPlaces).toContain("Pagosa Springs");
+        const floridaMesa = d.corridorCounts.find((c: { name: string }) => c.name === "Florida Mesa");
+        expect(floridaMesa?.listedCount).toBeGreaterThanOrEqual(1);
+      }],
       ["compare_regions", {}, (d) => expect(d.totalRegions).toBe(6)],
       ["list_sources", {}, (d) => expect(d.datasets.length).toBe(3)],
     ];

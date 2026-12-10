@@ -43,8 +43,10 @@ describe("_headers and .well-known discovery", () => {
 
     const card = JSON.parse(read("public/.well-known/mcp/server-card.json"));
     expect(card.remotes[0].url).toBe("https://thermamesa.co/mcp");
+    expect(card.description.length).toBeLessThanOrEqual(100);
 
     const aiCatalog = JSON.parse(read("public/.well-known/ai-catalog.json"));
+    expect(aiCatalog.specVersion).toBe("0.9");
     expect(aiCatalog.entries[0].url).toBe("https://thermamesa.co/.well-known/mcp/server-card.json");
 
     expect(ROBOTS).toContain("Sitemap: https://thermamesa.co/sitemap-index.xml");
