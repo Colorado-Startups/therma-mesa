@@ -1,8 +1,8 @@
 # Therma Mesa
 
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.2/dist/crests/therma-mesa-512.png" alt="Therma Mesa crest" width="72">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/therma-mesa-512.png" alt="Therma Mesa crest" width="72">
 
-The Colorado Startups region for Durango, Bayfield, Florida Mesa, Pagosa Springs and Southwest Colorado.
+The Colorado Startups region for Durango, Bayfield, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.
 
 [![Map of Therma Mesa](https://coloradostartups.org/maps/therma-mesa.svg)](https://coloradostartups.org/regions/therma-mesa/)
 
@@ -10,11 +10,11 @@ The Colorado Startups region for Durango, Bayfield, Florida Mesa, Pagosa Springs
 
 | Metric | Value | Link |
 | --- | --- | --- |
-| Footprint | 148 sq mi (1.56x Silicon Valley) | [coloradostartups.org/regions/therma-mesa/](https://coloradostartups.org/regions/therma-mesa/) |
-| Core cities | Durango, Bayfield | [Map view](https://coloradostartups.org/regions/therma-mesa/) |
-| Nearby towns | Ignacio, Pagosa Springs, Cortez, Telluride, Silverton, Ouray | [Board #26](https://github.com/orgs/Colorado-Startups/projects/26) |
+| Footprint | 148 sq mi (1.56x Silicon Valley; synced from `data/cs-regions.json`) | [coloradostartups.org/regions/therma-mesa/](https://coloradostartups.org/regions/therma-mesa/) |
+| Core cities | Durango, Bayfield | [Map view](https://thermamesa.co/map/) |
+| Corridor and nearby | Florida Mesa, Animas Valley, San Juan Basin, Pagosa Springs, Telluride | [Board #26](https://github.com/orgs/Colorado-Startups/projects/26) |
 | Website | `thermamesa.co` | [https://thermamesa.co](https://thermamesa.co) |
-| MCP endpoint | `/mcp` | [https://thermamesa.co/mcp](https://thermamesa.co/mcp) |
+| MCP endpoint | `/mcp` (10 read-only tools) | [https://thermamesa.co/ai/](https://thermamesa.co/ai/) |
 | Project board | Board #26 | [Colorado Startups Project #26](https://github.com/orgs/Colorado-Startups/projects/26) |
 | Prism palette | Light-only `#75E07C` + `#001970` navy floor | [Brand guide](https://colorado-startups.github.io/brand/) |
 | License | `CC0-1.0` | [LICENSE](LICENSE) |
@@ -23,9 +23,9 @@ The Colorado Startups region for Durango, Bayfield, Florida Mesa, Pagosa Springs
 
 ```mermaid
 flowchart LR
-  CS["coloradostartups.org<br/>data/regions.json"] --> SY["sync-cs-data.yml<br/>daily 06:31 UTC"]
-  SY --> PR["Signed-off PR<br/>data/cs-regions.json"]
-  PR --> CI["ci / ci-ok + DCO"]
+  CS["coloradostartups.org<br/>data/regions.json"] --> SY["sync-cs-data.yml<br/>daily 06:27 UTC"]
+  SY --> ISSUE["Handoff Issue<br/>data/cs-regions.json"]
+  ISSUE --> CI["ci / ci-ok + DCO"]
   CI --> SITE["thermamesa.co"]
   CI --> MCP["/mcp"]
 ```

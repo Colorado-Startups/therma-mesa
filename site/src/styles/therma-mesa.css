@@ -1,0 +1,253 @@
+/* Therma Mesa layout and Prism Meadow components over navy #001970 floor/ink. */
+
+.tm-band {
+  padding-block: var(--s-6);
+  border-bottom: var(--line-hair) solid var(--c-rule);
+}
+
+.tm-band--mist {
+  background: var(--cs-region-ground);
+  border-radius: var(--r-card);
+  padding: var(--s-6);
+  border: var(--line-edge) solid var(--cs-region-mark);
+}
+
+.tm-band--navy {
+  background: var(--cs-navy);
+  color: var(--cs-light);
+  border-radius: var(--r-card);
+  padding: var(--s-6);
+}
+
+.tm-band--navy a {
+  color: var(--cs-meadow-glow);
+  text-decoration-color: var(--cs-meadow-glow);
+}
+
+.tm-hero {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+  padding-block: var(--s-5) var(--s-7);
+}
+
+@media (min-width: 56rem) {
+  .tm-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.tm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block: 0 var(--s-4);
+}
+
+.tm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-chisel);
+  font-size: var(--t-step--1);
+  font-weight: 700;
+  border: var(--line-edge) solid var(--cs-region-mark);
+  background: var(--cs-region-ground);
+  color: var(--cs-navy);
+}
+
+.tm-badge--accent {
+  background: var(--cs-region-fill);
+  border-color: var(--cs-navy);
+  color: var(--cs-navy);
+}
+
+.tm-hero-art {
+  margin: 0;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: var(--line-edge) solid var(--cs-navy);
+  background: var(--c-surface);
+  box-shadow: var(--sh-glow);
+}
+
+.tm-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tm-hero-art figcaption {
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--t-step--1);
+  color: var(--c-text-dim);
+  background: var(--c-ground);
+  border-top: var(--line-hair) solid var(--c-rule);
+}
+
+.tm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: var(--s-4);
+  margin-block: var(--s-5);
+}
+
+.tm-kpi {
+  background: var(--c-ground);
+  border: var(--line-edge) solid var(--c-border);
+  border-top: var(--line-bold) solid var(--cs-region-mark);
+  border-radius: var(--r-bevel-sm);
+  padding: var(--s-4);
+}
+
+.tm-kpi__value {
+  font-family: var(--font-display);
+  font-size: var(--t-step-3);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cs-navy);
+  margin: 0 0 var(--s-1);
+}
+
+.tm-kpi__label {
+  font-size: var(--t-step--1);
+  color: var(--c-text-dim);
+  margin: 0;
+}
+
+.tm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tm-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  background: var(--c-ground);
+  border: var(--line-hair) solid var(--c-border);
+  border-left: var(--line-bold) solid var(--cs-region-mark);
+  border-radius: var(--r-bevel-sm);
+  padding: var(--s-4);
+}
+
+.tm-card h3 {
+  margin: 0;
+  font-size: var(--t-step-1);
+}
+
+.tm-card p {
+  margin: 0;
+}
+
+.tm-card__meta {
+  font-size: var(--t-step--1);
+  font-weight: 700;
+  color: var(--cs-region-ink);
+}
+
+.tm-card__foot {
+  margin-top: auto;
+  padding-top: var(--s-2);
+  font-size: var(--t-step--1);
+  color: var(--c-text-dim);
+}
+
+.tm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.tm-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block: var(--s-4);
+}
+
+.tm-filter-btn {
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-chisel);
+  border: var(--line-edge) solid var(--cs-navy);
+  background: var(--c-ground);
+  color: var(--cs-navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tm-filter-btn[aria-pressed="true"] {
+  background: var(--cs-region-fill);
+  color: var(--cs-navy);
+}
+
+.tm-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--s-4);
+}
+
+table.tm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-step--1);
+}
+
+.tm-table th,
+.tm-table td {
+  text-align: left;
+  padding: var(--s-3);
+  border-bottom: var(--line-hair) solid var(--c-rule);
+  vertical-align: top;
+}
+
+.tm-table th {
+  font-family: var(--font-display);
+  background: var(--cs-region-ground);
+  border-bottom: var(--line-edge) solid var(--cs-region-mark);
+}
+
+.tm-code-block {
+  position: relative;
+  background: var(--c-surface);
+  border: var(--line-hair) solid var(--c-border);
+  border-radius: var(--r-bevel-sm);
+  padding: var(--s-3) var(--s-4);
+  margin-block: var(--s-2);
+  overflow-x: auto;
+}
+
+.tm-code-block pre {
+  margin: 0;
+  font-size: var(--t-step--1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tm-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tm-map-frame {
+  width: 100%;
+  background: var(--cs-region-ground);
+  border: var(--line-edge) solid var(--cs-navy);
+  border-radius: var(--r-card);
+  padding: var(--s-4);
+  margin-block: var(--s-4);
+}
+
+.tm-map-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

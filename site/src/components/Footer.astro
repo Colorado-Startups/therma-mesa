@@ -1,0 +1,19 @@
+---
+import { PLACEHOLDER_ART, REPO } from "../lib/data/build";
+import Support from "./Support.astro";
+---
+<footer>
+  <Support />
+  <p>
+    Content <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.{" "}
+    <a href={REPO}>Source on GitHub</a>.{" "}
+    <a href="/ai/">AI &amp; MCP</a>.{" "}
+    <a href="/llms.txt">llms.txt</a>.{" "}
+    <a href="/data/index.json">Open data</a>.
+  </p>
+  <p data-credits>
+    Region painting ({PLACEHOLDER_ART.decision}): {PLACEHOLDER_ART.credit}{" "}
+    (<a href={PLACEHOLDER_ART.sourceUrl}>Wikimedia Commons source</a>).
+  </p>
+  <p>No cookies. No tracking.</p>
+</footer>

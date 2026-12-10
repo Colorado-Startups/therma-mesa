@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.Colorado-Startups/therma-mesa",
+  "title": "Therma Mesa",
+  "description": "Durango, Bayfield, Florida Mesa, Animas Valley, San Juan Basin and Pagosa Springs startup ecosystem, geothermal anchors, regional counts and open data.",
+  "version": "1.0.0",
+  "websiteUrl": "https://thermamesa.co/",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Colorado-Startups/therma-mesa"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://thermamesa.co/mcp",
+      "supportedProtocolVersions": ["2025-06-18", "2025-11-25", "2026-07-28"]
+    }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": {
+    "required": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:thermamesa.co:mcp:therma-mesa",
+      "type": "application/mcp-server-card+json",
+      "url": "https://thermamesa.co/.well-known/mcp/server-card.json"
+    }
+  ]
+}

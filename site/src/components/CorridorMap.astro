@@ -1,0 +1,100 @@
+---
+import { ANCHORS } from "../lib/anchors";
+import { THERMA_MESA } from "../lib/region";
+
+// Project regional bounds (Telluride/San Juan Basin west/north to Pagosa Springs east, Florida Mesa south)
+const MIN_LON = -108.1;
+const MAX_LON = -106.9;
+const MIN_LAT = 37.1;
+const MAX_LAT = 38.05;
+const W = 800;
+const H = 440;
+const PAD = 48;
+
+const px = (lon: number) => PAD + ((lon - MIN_LON) / (MAX_LON - MIN_LON)) * (W - PAD * 2);
+const py = (lat: number) => H - PAD - ((lat - MIN_LAT) / (MAX_LAT - MIN_LAT)) * (H - PAD * 2);
+
+const keyPoints = [
+  { name: "Durango", lat: 37.2753, lon: -107.8801, role: "core" },
+  { name: "Bayfield", lat: 37.2256, lon: -107.5981, role: "core" },
+  { name: "Florida Mesa", lat: 37.21, lon: -107.76, role: "corridor" },
+  { name: "Animas Valley", lat: 37.36, lon: -107.84, role: "corridor" },
+  { name: "Pagosa Springs", lat: 37.2694, lon: -107.0098, role: "corridor" },
+  { name: "Telluride", lat: 37.9375, lon: -107.8123, role: "nearby" },
+];
+---
+<div class="tm-map-frame">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="corridor-map-title corridor-map-desc">
+    <title id="corridor-map-title">Therma Mesa Southwest Colorado Corridor Map</title>
+    <desc id="corridor-map-desc">
+      Positions of Durango, Bayfield, Florida Mesa, Animas Valley, Pagosa Springs, and Telluride across the{" "}
+      {THERMA_MESA.geography.areaSqMi} sq mi Therma Mesa region.
+    </desc>
+
+    <rect x="0" y="0" width={W} height={H} rx="12" fill="#E8F9E7" stroke="#001970" stroke-width="2" />
+
+    <!-- US-160 & US-550 simplified corridor axes -->
+    <path
+      d={`M ${px(-108.02)} ${py(37.28)} L ${px(-107.88)} ${py(37.275)} L ${px(-107.60)} ${py(37.225)} L ${px(-107.01)} ${py(37.269)}`}
+      fill="none"
+      stroke="#269836"
+      stroke-width="3"
+      stroke-dasharray="8 5"
+    />
+    <path
+      d={`M ${px(-107.88)} ${py(37.275)} L ${px(-107.84)} ${py(37.36)} L ${px(-107.67)} ${py(37.81)} L ${px(-107.81)} ${py(37.94)}`}
+      fill="none"
+      stroke="#03791F"
+      stroke-width="2.5"
+      stroke-dasharray="4 4"
+    />
+
+    <!-- Durango-Bayfield-Florida Mesa core loop halo -->
+    <ellipse
+      cx={px(-107.74)}
+      cy={py(37.25)}
+      rx="110"
+      ry="42"
+      fill="#75E07C"
+      fill-opacity="0.35"
+      stroke="#001970"
+      stroke-width="2"
+    />
+
+    {
+      ANCHORS.map((a) => (
+        <circle cx={px(a.lon)} cy={py(a.lat)} r="5" fill="#FFFFFF" stroke="#001970" stroke-width="2" />
+      ))
+    }
+
+    {
+      keyPoints.map((p) => {
+        const x = px(p.lon);
+        const y = py(p.lat);
+        const isCore = p.role === "core";
+        const dy = p.name === "Florida Mesa" ? 20 : -12;
+        return (
+          <g>
+            <circle cx={x} cy={y} r={isCore ? 8 : 6} fill={isCore ? "#75E07C" : "#001970"} stroke="#001970" stroke-width="2.5" />
+            <text
+              x={x}
+              y={y + dy}
+              text-anchor="middle"
+              font-family="sans-serif"
+              font-size={isCore ? "15" : "13"}
+              font-weight="700"
+              fill="#001970"
+            >
+              {p.name}
+            </text>
+          </g>
+        );
+      })
+    }
+
+    <text x="24" y={H - 18} font-family="sans-serif" font-size="12" font-weight="700" fill="#001970">
+      Footprint: {THERMA_MESA.geography.areaSqMi} sq mi ({THERMA_MESA.geography.vsSiliconValley}x Silicon Valley) | Span:{" "}
+      {THERMA_MESA.geography.spanMi} mi | San Juan Basin
+    </text>
+  </svg>
+</div>

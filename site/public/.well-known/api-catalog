@@ -1,0 +1,31 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://thermamesa.co/",
+      "service-desc": [
+        { "href": "https://thermamesa.co/llms.txt", "type": "text/plain" },
+        { "href": "https://thermamesa.co/.well-known/ai-catalog.json", "type": "application/ai-catalog+json" },
+        { "href": "https://thermamesa.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" }
+      ],
+      "service": [
+        { "href": "https://thermamesa.co/mcp" }
+      ],
+      "item": [
+        { "href": "https://thermamesa.co/data/index.json", "type": "application/json" },
+        { "href": "https://thermamesa.co/data/cs-regions.json", "type": "application/json" },
+        { "href": "https://thermamesa.co/data/anchors.json", "type": "application/json" },
+        { "href": "https://thermamesa.co/data/orgs.json", "type": "application/json" }
+      ]
+    },
+    {
+      "anchor": "https://thermamesa.co/mcp",
+      "service-doc": [
+        { "href": "https://thermamesa.co/ai/", "type": "text/html" },
+        { "href": "https://thermamesa.co/llms.txt", "type": "text/plain" }
+      ],
+      "service-desc": [
+        { "href": "https://thermamesa.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" }
+      ]
+    }
+  ]
+}

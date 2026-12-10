@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import { aiClients, SAMPLE_ASKS, snippets } from "../../lib/ai/connect";
+import { dataCatalogNode } from "../../lib/jsonld";
+
+const s = snippets(Astro.site!);
+const clients = aiClients(Astro.site!);
+const FACTS = ["Free", "No key", "Read-only", "10 tools", "Streamable HTTP", "CC0"];
+---
+<Base
+  title="AI & MCP | Therma Mesa"
+  description="Connect Claude, Claude Code, Antigravity, OpenCode, Devin, Zed, or Gemini to the keyless, read-only Therma Mesa MCP server."
+  jsonld={[dataCatalogNode()]}
+>
+  <h1>Connect your AI</h1>
+  <div class="tm-badges" aria-label="MCP server properties">
+    {FACTS.map((f) => <span class="tm-badge tm-badge--accent">{f}</span>)}
+  </div>
+  <p>
+    Therma Mesa serves a stateless 2026 Streamable HTTP MCP server at <code>{s.mcp}</code> with 10 read-only tools over
+    regional open data.
+  </p>
+
+  <section class="tm-band" aria-labelledby="endpoint-title">
+    <h2 id="endpoint-title">MCP endpoint and discovery</h2>
+    <div class="tm-code-block">
+      <div class="tm-copy-row">
+        <pre><code id="mcp-url">{s.mcp}</code></pre>
+        <button type="button" class="button button--sm" data-copy="mcp-url" data-pending>Copy URL</button>
+      </div>
+    </div>
+    <ul>
+      <li>
+        <a href={s.serverCard}>MCP Server Card (SEP-2127)</a>: <code>/.well-known/mcp/server-card.json</code>
+      </li>
+      <li>
+        <a href={s.aiCatalog}>AI Catalog</a>: <code>/.well-known/ai-catalog.json</code>
+      </li>
+      <li>
+        <a href={s.apiCatalog}>API Catalog (RFC 9727)</a>: <code>/.well-known/api-catalog</code>
+      </li>
+      <li>
+        <a href={s.llms}>llms.txt</a> | <a href={s.dataIndex}>/data/index.json</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tm-band" aria-labelledby="apps-title">
+    <h2 id="apps-title">Setup for 7 AI apps</h2>
+    <ul class="tm-grid" data-ai-clients>
+      {
+        clients.map((c) => (
+          <li class="tm-card" data-client-card={c.id}>
+            <p class="tm-card__meta">{c.effort}</p>
+            <h3>{c.name}</h3>
+            {c.command && (
+              <div class="tm-code-block">
+                <div class="tm-copy-row">
+                  <pre>
+                    <code id={`cmd-${c.id}`}>{c.command}</code>
+                  </pre>
+                  <button type="button" class="button button--sm" data-copy={`cmd-${c.id}`} data-pending>
+                    Copy
+                  </button>
+                </div>
+              </div>
+            )}
+            {c.steps && (
+              <ol>
+                {c.steps.map((step) => (
+                  <li>{step}</li>
+                ))}
+              </ol>
+            )}
+            {c.configJson && (
+              <details>
+                <summary>Config: {c.configPath}</summary>
+                <div class="tm-code-block">
+                  <pre>
+                    <code id={`cfg-${c.id}`}>{c.configJson}</code>
+                  </pre>
+                  <button type="button" class="button button--sm" data-copy={`cfg-${c.id}`} data-pending>
+                    Copy config
+                  </button>
+                </div>
+              </details>
+            )}
+            <p class="tm-card__foot">
+              {c.note} <a href={c.docsUrl}>Docs</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="tm-band tm-band--mist" aria-labelledby="any-app-title">
+    <h2 id="any-app-title">Any other app that speaks MCP</h2>
+    <p>Add a remote Streamable HTTP server using <code>{s.mcp}</code> with no authentication headers or API key.</p>
+  </section>
+
+  <section class="tm-band" aria-labelledby="prompts-title">
+    <h2 id="prompts-title">Prompts to try</h2>
+    <ol>
+      {SAMPLE_ASKS.map((q) => <li>{q}</li>)}
+    </ol>
+  </section>
+
+  <script is:inline src="/js/copy.js" defer></script>
+</Base>

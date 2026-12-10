@@ -1,0 +1,76 @@
+---
+import CorridorMap from "../../components/CorridorMap.astro";
+import Base from "../../layouts/Base.astro";
+import { ANCHORS } from "../../lib/anchors";
+import { CORRIDOR_PLACES, rankBadge, THERMA_MESA } from "../../lib/region";
+---
+<Base
+  title="Map | Therma Mesa"
+  description="Footprint, boundary roads, core cities, and Southwest Colorado anchor coordinates for Therma Mesa."
+>
+  <h1>Therma Mesa corridor map</h1>
+  <p>
+    Core cities: <strong>{THERMA_MESA.cities.join(", ")}</strong>. Corridor places:{" "}
+    {CORRIDOR_PLACES.join(", ")}. Rank: <strong>{rankBadge()}</strong>.
+  </p>
+
+  <CorridorMap />
+
+  <section class="tm-band" aria-labelledby="footprint-title">
+    <h2 id="footprint-title">Footprint and roads</h2>
+    <div class="tm-kpi-grid">
+      <div class="tm-kpi">
+        <p class="tm-kpi__value">{THERMA_MESA.geography.areaSqMi} sq mi</p>
+        <p class="tm-kpi__label">Current loop area</p>
+      </div>
+      <div class="tm-kpi">
+        <p class="tm-kpi__value">{THERMA_MESA.geography.spanMi} mi</p>
+        <p class="tm-kpi__label">Longest span</p>
+      </div>
+      <div class="tm-kpi">
+        <p class="tm-kpi__value">{THERMA_MESA.geography.vsSiliconValley}x</p>
+        <p class="tm-kpi__label">Compared to Silicon Valley</p>
+      </div>
+    </div>
+    <p>
+      <strong>Boundary loop roads:</strong> {THERMA_MESA.geography.roads.join(", ")}.
+    </p>
+    <p>
+      <strong>Nearby towns:</strong> {THERMA_MESA.nearby.join(", ")}.
+    </p>
+  </section>
+
+  <section class="tm-band" aria-labelledby="coords-title">
+    <h2 id="coords-title">Anchor locations</h2>
+    <div class="tm-table-wrap">
+      <table class="tm-table">
+        <thead>
+          <tr>
+            <th>Anchor</th>
+            <th>Category</th>
+            <th>City</th>
+            <th>Corridor</th>
+            <th>Coordinates</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ANCHORS.map((a) => (
+              <tr>
+                <td>
+                  <a href={a.website}>{a.name}</a>
+                </td>
+                <td>{a.category}</td>
+                <td>{a.city}</td>
+                <td>{a.corridor}</td>
+                <td>
+                  {a.lat.toFixed(4)}, {a.lon.toFixed(4)}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

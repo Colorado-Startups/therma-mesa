@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { ORGS } from "../../lib/orgs";
+import { fourWaySummary, rankBadge, THERMA_MESA } from "../../lib/region";
+
+const kpis = fourWaySummary();
+---
+<Base
+  title="Directory | Therma Mesa"
+  description="Startups, investors, non-investor resources, and geothermal energy anchors across Durango, Bayfield, and Southwest Colorado."
+>
+  <h1>Therma Mesa directory</h1>
+  <p>
+    Region rank <strong>{rankBadge()}</strong> ({THERMA_MESA.cities.join(", ")}). Official Colorado Startups 4-way
+    counts: {kpis.map((k) => `${k.count} ${k.label}`).join(", ")}.
+  </p>
+
+  <div class="tm-filter-bar" role="group" aria-label="Filter directory by kind">
+    <button type="button" class="tm-filter-btn" data-filter-kind="all" aria-pressed="true">
+      All ({ORGS.length})
+    </button>
+    <button type="button" class="tm-filter-btn" data-filter-kind="startup" aria-pressed="false">
+      Startups ({ORGS.filter((o) => o.kind === "startup").length})
+    </button>
+    <button type="button" class="tm-filter-btn" data-filter-kind="investor" aria-pressed="false">
+      Investors ({ORGS.filter((o) => o.kind === "investor").length})
+    </button>
+    <button type="button" class="tm-filter-btn" data-filter-kind="resource" aria-pressed="false">
+      Resources ({ORGS.filter((o) => o.kind === "resource").length})
+    </button>
+    <button type="button" class="tm-filter-btn" data-filter-kind="anchor" aria-pressed="false">
+      Energy anchors ({ORGS.filter((o) => o.kind === "anchor").length})
+    </button>
+  </div>
+
+  <ul class="tm-grid">
+    {
+      ORGS.map((o) => (
+        <li class="tm-card" data-org-kind={o.kind}>
+          <p class="tm-card__meta">
+            {o.kind.toUpperCase()} | {o.city} ({o.corridor})
+          </p>
+          <h3>
+            <a href={o.website}>{o.name}</a>
+          </h3>
+          <p>{o.summary}</p>
+          <p class="tm-card__foot">
+            Sector: {o.sector}
+            {o.csListed ? " | Listed in coloradostartups.org" : " | Regional energy/startup anchor"}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <script is:inline src="/js/copy.js" defer></script>
+</Base>

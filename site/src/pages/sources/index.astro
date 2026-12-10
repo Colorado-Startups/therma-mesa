@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import { ANCHORS } from "../../lib/anchors";
+import { PLACEHOLDER_ART, REPO } from "../../lib/data/build";
+import { THERMA_MESA } from "../../lib/region";
+---
+<Base
+  title="Sources | Therma Mesa"
+  description="Primary URLs, read dates, upstream region sync feed, and Wikimedia artwork credits for Therma Mesa."
+>
+  <h1>Sources and attribution</h1>
+  <p>
+    Every anchor, organization, and regional metric on <code>thermamesa.co</code> links to its primary source and
+    read date.
+  </p>
+
+  <section class="tm-band" aria-labelledby="upstream-title">
+    <h2 id="upstream-title">Upstream region data</h2>
+    <ul>
+      <li>
+        <a href="https://coloradostartups.org/data/regions.json">coloradostartups.org/data/regions.json</a>: synced into{" "}
+        <code>data/cs-regions.json</code> (snapshot dated {THERMA_MESA.activity.asOf}, score{" "}
+        {THERMA_MESA.activity.score}, rank #{THERMA_MESA.activity.rank} of {THERMA_MESA.activity.totalRegions}).
+      </li>
+      <li>
+        <a href="/data/index.json">/data/index.json</a>: local open-data manifest with SHA-256 digests.
+      </li>
+      <li>
+        <a href={REPO}>Colorado-Startups/therma-mesa</a>: source repository and issue-handoff sync workflow.
+      </li>
+    </ul>
+  </section>
+
+  <section class="tm-band" aria-labelledby="art-title">
+    <h2 id="art-title">Artwork credit</h2>
+    <p>
+      <strong>Hero painting placeholder:</strong> {PLACEHOLDER_ART.decision}. {PLACEHOLDER_ART.credit}.{" "}
+      <a href={PLACEHOLDER_ART.sourceUrl}>View source on Wikimedia Commons</a>.
+    </p>
+  </section>
+
+  <section class="tm-band" aria-labelledby="citations-title">
+    <h2 id="citations-title">Anchor and startup sources</h2>
+    <div class="tm-table-wrap">
+      <table class="tm-table">
+        <thead>
+          <tr>
+            <th>Anchor / Organization</th>
+            <th>Source</th>
+            <th>Read date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ANCHORS.flatMap((a) =>
+              a.sources.map((s) => (
+                <tr>
+                  <td>{a.name}</td>
+                  <td>
+                    <a href={s.url}>{s.label}</a>
+                  </td>
+                  <td>{s.read}</td>
+                </tr>
+              )),
+            )
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
