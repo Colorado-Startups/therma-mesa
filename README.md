@@ -10,7 +10,7 @@ The Colorado Startups region for Durango, Bayfield, Florida Mesa, Animas Valley,
 
 | Metric | Value | Link |
 | --- | --- | --- |
-| Footprint | 148 sq mi (1.56x Silicon Valley; synced from `data/cs-regions.json`) | [coloradostartups.org/regions/therma-mesa/](https://coloradostartups.org/regions/therma-mesa/) |
+| Footprint | 97 sq mi (1.02x Silicon Valley; synced from `data/cs-regions.json`) | [coloradostartups.org/regions/therma-mesa/](https://coloradostartups.org/regions/therma-mesa/) |
 | Core cities | Durango, Bayfield | [Map view](https://thermamesa.co/map/) |
 | Corridor and nearby | Florida Mesa, Animas Valley, San Juan Basin, Pagosa Springs, Telluride | [Board #26](https://github.com/orgs/Colorado-Startups/projects/26) |
 | Website | `thermamesa.co` | [https://thermamesa.co](https://thermamesa.co) |

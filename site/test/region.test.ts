@@ -13,6 +13,7 @@ describe("region data (cs-regions.json)", () => {
     expect(THERMA_MESA.cities).toEqual(["Durango", "Bayfield"]);
     expect(rankBadge()).toBe(`#${THERMA_MESA.activity.rank} of ${THERMA_MESA.activity.totalRegions}`);
     expect(THERMA_MESA.geography.areaSqMi).toBeGreaterThan(0);
+    expect(THERMA_MESA.geography.areaSqMi).toBeLessThan(100);
     const counts = fourWaySummary();
     expect(counts).toEqual([
       { label: "Startups", count: THERMA_MESA.counts.startups },
