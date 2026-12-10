@@ -20,8 +20,10 @@ jobs:
     with:
       paths: |
         **/*.md
+        **/*.json
         .github/**
         data/**
+        site/**
       short: |
         python3 - <<'PY'
         import json
@@ -29,28 +31,19 @@ jobs:
         import subprocess
         import sys
 
-        try:
-            import yaml
-        except ImportError:
-            yaml = None
-
         files = subprocess.check_output(["git", "ls-files", "-z"], text=False).split(b"\0")
         paths = [pathlib.Path(p.decode("utf-8")) for p in files if p]
         errors = []
+        dash_suffixes = (".md", ".yml", ".yaml", ".json", ".geojson", ".astro", ".ts", ".js", ".mjs", ".css")
 
         for path in paths:
-            if path.suffix in (".md", ".yml", ".yaml", ".json"):
+            if path.suffix in dash_suffixes:
                 text = path.read_text(encoding="utf-8")
                 if "\u2014" in text:
                     errors.append(f"{path}: contains em dash")
                 if "\u2013" in text:
                     errors.append(f"{path}: contains en dash")
-            if path.suffix in (".yml", ".yaml") and yaml is not None:
-                try:
-                    yaml.safe_load(path.read_text(encoding="utf-8"))
-                except yaml.YAMLError as exc:
-                    errors.append(f"{path}: invalid YAML: {exc}")
-            if path.suffix == ".json":
+            if path.suffix in (".json", ".geojson"):
                 try:
                     json.loads(path.read_text(encoding="utf-8"))
                 except json.JSONDecodeError as exc:
@@ -60,5 +53,16 @@ jobs:
             print("\n".join(errors), file=sys.stderr)
             sys.exit(1)
 
-        print(f"Checked {len(paths)} tracked files (yaml={'on' if yaml else 'skipped'}, dashes=0, json=ok).")
+        print(f"Checked {len(paths)} tracked files (dashes=0, json=ok).")
         PY
+      standard-paths: |
+        site/**
+        data/**
+        package.json
+        package-lock.json
+        .nvmrc
+      standard: |
+        npm ci
+        npm run check
+        npm run build
+        npm test

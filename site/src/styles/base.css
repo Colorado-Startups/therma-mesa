@@ -1,0 +1,183 @@
+/* Base styles: every color, space and size is a token from tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--cs-region-fill) 40%, transparent);
+}
+
+body {
+  margin: 0;
+  padding-inline: var(--s-4);
+  background: var(--c-ground);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: var(--t-step-0);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+header,
+main,
+footer {
+  max-width: var(--size-wrap);
+  margin-inline: auto;
+  padding-block: var(--s-5);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--line-bold) solid var(--cs-region-ink);
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+header nav a {
+  padding-inline: var(--s-2);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header nav a[aria-current="page"] {
+  background: var(--cs-region-ground);
+  border-bottom: var(--line-bold) solid var(--cs-region-ink);
+}
+
+footer {
+  border-top: var(--line-edge) solid var(--cs-navy);
+  color: var(--c-text-dim);
+  font-size: var(--t-step--1);
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  margin-block: 0 var(--s-4);
+}
+
+h1 {
+  font-size: var(--t-step-4);
+}
+
+h2 {
+  font-size: var(--t-step-3);
+}
+
+h3 {
+  font-size: var(--t-step-2);
+}
+
+p,
+ul,
+ol {
+  margin-block: 0 var(--s-4);
+  max-width: var(--t-measure);
+}
+
+@media (min-width: 48rem) {
+  h1 {
+    font-size: var(--t-step-5);
+  }
+  h2 {
+    font-size: var(--t-step-3);
+  }
+}
+
+a {
+  color: var(--c-text);
+  text-decoration-color: var(--cs-region-ink);
+  text-decoration-thickness: var(--line-edge);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: var(--line-bold);
+}
+
+.brand {
+  font-size: var(--t-step-1);
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 0;
+}
+
+.brand,
+header nav a,
+button,
+input,
+select,
+textarea,
+summary,
+.skip-link,
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-tap);
+  min-width: var(--size-tap);
+}
+
+:focus-visible {
+  outline: var(--line-bold) solid var(--c-focus);
+  outline-offset: var(--size-ring-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: var(--line-hair);
+  height: var(--line-hair);
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-4);
+  z-index: 10;
+  padding-inline: var(--s-4);
+  background: var(--cs-region-fill);
+  color: var(--cs-on-region-fill);
+  font-weight: 700;
+  transform: translateY(-220%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

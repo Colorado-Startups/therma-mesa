@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import { REPO } from "../../lib/data/build";
+import { DESCRIPTION } from "../../lib/jsonld";
+import { THERMA_MESA } from "../../lib/region";
+---
+<Base
+  title="About | Therma Mesa"
+  description="Governance, Board #26, public domain CC0 licensing, privacy, and security posture for Therma Mesa."
+>
+  <h1>About Therma Mesa</h1>
+  <p>{DESCRIPTION}</p>
+
+  <section class="tm-band" aria-labelledby="stewardship-title">
+    <h2 id="stewardship-title">Stewardship and tracking</h2>
+    <ul>
+      <li>
+        <strong>Joint builders:</strong> <a href="https://coloradostartups.org">Colorado Startups</a> and{" "}
+        <a href="https://coloradoai.us">Colorado Compute</a>.
+      </li>
+      <li>
+        <strong>Project board:</strong>{" "}
+        <a href={THERMA_MESA.boardUrl ?? "https://github.com/orgs/Colorado-Startups/projects/26"}>
+          Colorado Startups Board #26
+        </a>
+        .
+      </li>
+      <li>
+        <strong>Source code:</strong> <a href={REPO}>github.com/Colorado-Startups/therma-mesa</a>.
+      </li>
+      <li>
+        <strong>Palette:</strong> Light-only Brand v5.0.0-rc.3 Prism Meadow (<code>#75E07C</code> accent,{" "}
+        <code>#03791F</code> ink, <code>#E8F9E7</code> ground) on <code>#001970</code> navy floor.
+      </li>
+    </ul>
+  </section>
+
+  <section class="tm-band" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy, access, and security</h2>
+    <ul>
+      <li>No cookies, no client-side analytics trackers, and no user accounts.</li>
+      <li>All content and open data made by Colorado Startups here is dedicated under CC0 1.0.</li>
+      <li>
+        Report security issues privately via{" "}
+        <a href={`${REPO}/security/advisories/new`}>GitHub Security Advisories</a> or see{" "}
+        <a href="/.well-known/security.txt">/.well-known/security.txt</a>.
+      </li>
+    </ul>
+  </section>
+</Base>

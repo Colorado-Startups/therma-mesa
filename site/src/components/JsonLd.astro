@@ -1,0 +1,7 @@
+---
+import { serialize, siteNodes, type Node } from "../lib/jsonld";
+
+const { nodes = [] } = Astro.props as { nodes?: Node[] };
+const payload = serialize([...siteNodes(), ...nodes]);
+---
+<script type="application/ld+json" set:html={payload} />

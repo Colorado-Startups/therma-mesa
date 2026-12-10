@@ -1,0 +1,22 @@
+{
+  "name": "therma-mesa-root",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm run -w @therma-mesa/site dev",
+    "build": "npm run -w @therma-mesa/site build",
+    "check": "npm run -w @therma-mesa/site check",
+    "test": "npm run -w @therma-mesa/site test"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261207.1": true
+  }
+}

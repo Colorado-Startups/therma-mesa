@@ -39,4 +39,4 @@ Therma Mesa (`Colorado-Startups/therma-mesa`) is documents, region data, and a s
 
 ## Secrets
 
-No repository secrets are required by `.github/workflows/ci.yml` or `.github/workflows/sync-cs-data.yml`. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` on its sync job to open a signed-off pull request when `https://coloradostartups.org/data/regions.json` changes.
+No repository secrets are required by `.github/workflows/ci.yml` or `.github/workflows/sync-cs-data.yml`. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` (`contents: read`, `issues: write`) on its sync job to open a deduplicated handoff issue when `https://coloradostartups.org/data/regions.json` changes relative to `data/cs-regions.json`.

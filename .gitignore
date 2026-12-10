@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# Node, Astro, Wrangler
+node_modules/
+site/dist/
+site/.astro/
+site/coverage/
+.wrangler/
+site/.wrangler/
+
+# Environment
+.env*
+.dev.vars*

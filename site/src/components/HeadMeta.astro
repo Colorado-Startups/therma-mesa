@@ -1,0 +1,41 @@
+---
+import JsonLd from "./JsonLd.astro";
+import type { Node } from "../lib/jsonld";
+import { NAV_LINKS } from "../lib/nav";
+
+const { title, description, jsonld = [] } = Astro.props as {
+  title: string;
+  description: string;
+  jsonld?: Node[];
+};
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const card = new URL("/art/therma-mesa-social.jpg", Astro.site);
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const hasTwin = path === "/" || NAV_LINKS.some((l) => l.href === path);
+const markdown = hasTwin ? `${path}index.md` : undefined;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+<link rel="api-catalog" href="/.well-known/api-catalog" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Therma Mesa" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={card} />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Therma Mesa social card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={card} />
+<JsonLd nodes={jsonld} />

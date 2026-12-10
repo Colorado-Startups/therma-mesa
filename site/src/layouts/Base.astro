@@ -1,0 +1,27 @@
+---
+import "../styles/index.css";
+import { Font } from "astro:assets";
+import HeadMeta from "../components/HeadMeta.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import type { Node } from "../lib/jsonld";
+
+const { title, description, jsonld = [] } = Astro.props as {
+  title: string;
+  description: string;
+  jsonld?: Node[];
+};
+---
+<html lang="en" data-region="therma-mesa">
+  <head>
+    <HeadMeta title={title} description={description} jsonld={jsonld} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

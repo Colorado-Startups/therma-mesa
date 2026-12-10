@@ -1,0 +1,112 @@
+---
+import { ANCHORS } from "../lib/anchors";
+import { THERMA_MESA, THERMA_MESA_LOOP } from "../lib/region";
+
+// Regional extent across Durango/Florida Mesa/Bayfield, Pagosa Springs, and Telluride
+const MIN_LON = -108.08;
+const MAX_LON = -106.92;
+const MIN_LAT = 37.1;
+const MAX_LAT = 38.02;
+const W = 800;
+const H = 440;
+const PAD = 48;
+
+const px = (lon: number) => PAD + ((lon - MIN_LON) / (MAX_LON - MIN_LON)) * (W - PAD * 2);
+const py = (lat: number) => H - PAD - ((lat - MIN_LAT) / (MAX_LAT - MIN_LAT)) * (H - PAD * 2);
+
+const ring = THERMA_MESA_LOOP.geometry.coordinates[0];
+const isClosed = ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1];
+const vertexCount = isClosed ? ring.length - 1 : ring.length;
+const loopPath =
+  ring
+    .map(([lon, lat], idx) => `${idx === 0 ? "M" : "L"} ${px(lon).toFixed(2)} ${py(lat).toFixed(2)}`)
+    .join(" ") + " Z";
+
+const durangoPt = THERMA_MESA_LOOP.properties.cityPoints.find((c) => c.name === "Durango") ?? { lon: -107.8741, lat: 37.2645 };
+const bayfieldPt = THERMA_MESA_LOOP.properties.cityPoints.find((c) => c.name === "Bayfield") ?? { lon: -107.5937, lat: 37.2346 };
+const pagosaPt = THERMA_MESA_LOOP.properties.townPoints.find((t) => t.name === "Pagosa Springs") ?? { lon: -107.0035, lat: 37.2634 };
+const telluridePt = THERMA_MESA_LOOP.properties.townPoints.find((t) => t.name === "Telluride") ?? { lon: -107.8182, lat: 37.9402 };
+
+const keyPoints = [
+  { name: "Durango", lat: durangoPt.lat, lon: durangoPt.lon, role: "core" },
+  { name: "Bayfield", lat: bayfieldPt.lat, lon: bayfieldPt.lon, role: "core" },
+  { name: "Florida Mesa", lat: 37.21, lon: -107.76, role: "corridor" },
+  { name: "Animas Valley", lat: 37.36, lon: -107.84, role: "corridor" },
+  { name: "Pagosa Springs", lat: pagosaPt.lat, lon: pagosaPt.lon, role: "nearby" },
+  { name: "Telluride", lat: telluridePt.lat, lon: telluridePt.lon, role: "nearby" },
+];
+---
+<div class="tm-map-frame">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="corridor-map-title corridor-map-desc">
+    <title id="corridor-map-title">Therma Mesa Southwest Colorado Corridor Map</title>
+    <desc id="corridor-map-desc">
+      Census road-traced {THERMA_MESA.geography.areaSqMi} sq mi loop ({THERMA_MESA.geography.roads.length} corridors,{" "}
+      {vertexCount} unique vertices) spanning from Durango toward Bayfield along US-160 and CR 516, with Florida Mesa,
+      Animas Valley, Pagosa Springs, and Telluride marked.
+    </desc>
+
+    <rect x="0" y="0" width={W} height={H} rx="12" fill="#E8F9E7" stroke="#001970" stroke-width="2" />
+
+    <!-- US-160 and US-550 regional corridor axes -->
+    <path
+      d={`M ${px(-108.02)} ${py(37.28)} L ${px(durangoPt.lon)} ${py(durangoPt.lat)} L ${px(bayfieldPt.lon)} ${py(bayfieldPt.lat)} L ${px(pagosaPt.lon)} ${py(pagosaPt.lat)}`}
+      fill="none"
+      stroke="#269836"
+      stroke-width="2.5"
+      stroke-dasharray="7 5"
+    />
+    <path
+      d={`M ${px(durangoPt.lon)} ${py(durangoPt.lat)} L ${px(-107.84)} ${py(37.36)} L ${px(-107.67)} ${py(37.81)} L ${px(telluridePt.lon)} ${py(telluridePt.lat)}`}
+      fill="none"
+      stroke="#03791F"
+      stroke-width="2"
+      stroke-dasharray="4 4"
+    />
+
+    <!-- Exact 267-vertex Census road-traced Therma Mesa polygon (website@7416a6bf) -->
+    <path
+      d={loopPath}
+      fill="#75E07C"
+      fill-opacity="0.5"
+      stroke="#001970"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+
+    {
+      ANCHORS.map((a) => (
+        <circle cx={px(a.lon)} cy={py(a.lat)} r="4.5" fill="#FFFFFF" stroke="#001970" stroke-width="2" />
+      ))
+    }
+
+    {
+      keyPoints.map((p) => {
+        const x = px(p.lon);
+        const y = py(p.lat);
+        const isCore = p.role === "core";
+        const dy = p.name === "Florida Mesa" ? 22 : p.name === "Bayfield" ? 19 : -12;
+        return (
+          <g>
+            <circle cx={x} cy={y} r={isCore ? 7.5 : 5.5} fill={isCore ? "#75E07C" : "#001970"} stroke="#001970" stroke-width="2.5" />
+            <text
+              x={x}
+              y={y + dy}
+              text-anchor="middle"
+              font-family="sans-serif"
+              font-size={isCore ? "14" : "12"}
+              font-weight="700"
+              fill="#001970"
+            >
+              {p.name}
+            </text>
+          </g>
+        );
+      })
+    }
+
+    <text x="24" y={H - 18} font-family="sans-serif" font-size="12" font-weight="700" fill="#001970">
+      Loop: {THERMA_MESA.geography.areaSqMi} sq mi ({THERMA_MESA.geography.vsSiliconValley}x Silicon Valley) | Span:{" "}
+      {THERMA_MESA.geography.spanMi} mi | {THERMA_MESA.geography.roads.length} corridors
+    </text>
+  </svg>
+</div>

@@ -1,0 +1,137 @@
+---
+import CorridorMap from "../components/CorridorMap.astro";
+import Base from "../layouts/Base.astro";
+import { ANCHORS } from "../lib/anchors";
+import { PLACEHOLDER_ART } from "../lib/data/build";
+import { DESCRIPTION, TAGLINE } from "../lib/jsonld";
+import { CORRIDOR_PLACES, fourWaySummary, rankBadge, THERMA_MESA } from "../lib/region";
+
+const kpis = fourWaySummary();
+const featuredIds = [
+  "florida-mesa-geothermal",
+  "pagosa-springs-geothermal-district",
+  "agile-space-industries",
+  "voormi",
+  "king-energy",
+  "bront-energy",
+  "scape",
+  "scape-invest",
+  "fort-lewis-college",
+  "southwest-colorado-sbdc",
+  "telluride-venture-accelerator",
+];
+const featured = featuredIds
+  .map((id) => ANCHORS.find((a) => a.id === id))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+---
+<Base title="Therma Mesa | Southwest Colorado Startup Region" description={DESCRIPTION}>
+  <section class="tm-hero" aria-labelledby="hero-title">
+    <div>
+      <div class="tm-badges">
+        <span class="tm-badge tm-badge--accent" data-rank-badge>Rank {rankBadge()}</span>
+        <span class="tm-badge">{THERMA_MESA.geography.areaSqMi} sq mi ({THERMA_MESA.geography.vsSiliconValley}x Silicon Valley)</span>
+        <span class="tm-badge">Core cities: {THERMA_MESA.cities.join(" & ")}</span>
+      </div>
+      <h1 id="hero-title">Therma Mesa</h1>
+      <p><strong>{TAGLINE}</strong></p>
+      <p>
+        Therma Mesa is the Colorado Startups region anchored in <strong>Durango</strong> and <strong>Bayfield</strong>,
+        stretching across Florida Mesa, the Animas Valley, the San Juan Basin, and Pagosa Springs.
+      </p>
+      <p class="meta">
+        Corridor places: {CORRIDOR_PLACES.join(", ")}. Nearby: {THERMA_MESA.nearby.join(", ")}.
+      </p>
+      <div class="tm-actions">
+        <a class="button" href="/directory/">Explore directory</a>
+        <a class="button button--secondary" href="/map/">View corridor map</a>
+        <a class="button button--secondary" href="/ai/">Connect AI (/mcp)</a>
+      </div>
+    </div>
+
+    <figure class="tm-hero-art">
+      <img
+        src="/art/therma-mesa-hero.jpg"
+        width="1440"
+        height="720"
+        alt="Therma Mesa region painting showing sky brachiosaurs and trail builders over sandstone formations"
+      />
+      <figcaption>
+        Region artwork ({PLACEHOLDER_ART.decision}). {PLACEHOLDER_ART.credit}{" "}
+        (<a href={PLACEHOLDER_ART.sourceUrl}>Wikimedia Commons</a>).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="tm-band" aria-labelledby="counts-title">
+    <h2 id="counts-title">Colorado Startups activity snapshot</h2>
+    <p>
+      Live metrics synced from <code>data/cs-regions.json</code> (score{" "}
+      <strong>{THERMA_MESA.activity.score}</strong>, ranked <strong>{rankBadge()}</strong> as of{" "}
+      {THERMA_MESA.activity.asOf}).
+    </p>
+    <div class="tm-kpi-grid" data-counts-grid>
+      {
+        kpis.map((k) => (
+          <div class="tm-kpi">
+            <p class="tm-kpi__value">{k.count}</p>
+            <p class="tm-kpi__label">{k.label}</p>
+          </div>
+        ))
+      }
+      <div class="tm-kpi">
+        <p class="tm-kpi__value">{THERMA_MESA.geography.areaSqMi} sq mi</p>
+        <p class="tm-kpi__label">Footprint ({THERMA_MESA.geography.spanMi} mi span)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-band" aria-labelledby="anchors-title">
+    <h2 id="anchors-title">Verified anchors and builders</h2>
+    <p>
+      Geothermal projects, aerospace propulsion, commercial solar, and founder support institutions across Durango,
+      Florida Mesa, Pagosa Springs, and the San Juan Basin.
+    </p>
+    <ul class="tm-grid">
+      {
+        featured.map((a) => (
+          <li class="tm-card">
+            <p class="tm-card__meta">
+              {a.category.toUpperCase()} | {a.city} ({a.corridor})
+            </p>
+            <h3>
+              <a href={a.website}>{a.name}</a>
+            </h3>
+            <p>{a.summary}</p>
+            <p class="tm-card__foot">
+              Source: <a href={a.sources[0].url}>{a.sources[0].label}</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="tm-band" aria-labelledby="map-preview-title">
+    <h2 id="map-preview-title">Southwest Colorado corridor</h2>
+    <p>
+      The {THERMA_MESA.geography.areaSqMi} sq mi region loop links {THERMA_MESA.cities.join(" and ")} along{" "}
+      {THERMA_MESA.geography.roads.slice(0, 4).join(", ")}.
+    </p>
+    <CorridorMap />
+    <p><a href="/map/">Open full map, roads, and coordinates</a>.</p>
+  </section>
+
+  <section class="tm-band tm-band--mist" aria-labelledby="ai-callout-title">
+    <h2 id="ai-callout-title">Read-only MCP server and open data</h2>
+    <p>
+      Connect Claude, Claude Code, Antigravity, OpenCode, Devin, Zed, or Gemini to{" "}
+      <code>https://thermamesa.co/mcp</code> (10 read-only tools, no API key required) or fetch the CC0 JSON files
+      from <code>/data/index.json</code>.
+    </p>
+    <div class="tm-actions">
+      <a class="button" href="/ai/">Setup instructions (7 apps)</a>
+      <a class="button button--secondary" href="/data/index.json">Open data manifest</a>
+      <a class="button button--secondary" href="/llms.txt">llms.txt</a>
+    </div>
+  </section>
+</Base>

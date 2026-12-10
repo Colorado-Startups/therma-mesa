@@ -1,0 +1,39 @@
+---
+import { NAV_LINKS } from "../lib/nav";
+import Support from "./Support.astro";
+
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+---
+<header>
+  <a class="brand" href="/">
+    <img class="crest" src="/art/therma-mesa-crest.png" width="72" height="72" alt="Therma Mesa crest" />
+    <span>Therma Mesa</span>
+  </a>
+  <Support />
+  <nav aria-label="Main">
+    {
+      NAV_LINKS.map((l) => (
+        <a href={l.href} aria-current={current === l.href ? "page" : undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .crest {
+    inline-size: var(--s-7);
+    block-size: auto;
+  }
+  @media (min-width: 48rem) {
+    .crest {
+      inline-size: var(--s-8);
+    }
+  }
+</style>
