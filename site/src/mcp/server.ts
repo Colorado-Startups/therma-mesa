@@ -63,15 +63,16 @@ const ORG_KINDS = ["startup", "investor", "resource", "anchor"] as const satisfi
 
 const CORRIDOR_PLACES = [
   "Durango",
+  "Bayfield",
+  "Ignacio",
   "Florida Mesa",
   "Animas Valley",
   "San Juan Basin",
   "Pagosa Springs",
-  "Bayfield",
 ] as const;
 
 const INSTRUCTIONS = [
-  "Therma Mesa (thermamesa.co) is the Colorado Startups region for Durango, Bayfield, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.",
+  "Therma Mesa (thermamesa.co) is the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.",
   "This MCP server is stateless, keyless, and read-only over the site's CC0 open data.",
   "Every anchor and organisation includes verified source URLs and read dates. Always preserve citations.",
 ].join(" ");
@@ -294,7 +295,7 @@ export function buildServer(data: OpenData): McpServer {
         }
       }
       return text({
-        coreCities: (data.thermaMesa?.cities ?? ["Durango", "Bayfield"]).map((name) => ({
+        coreCities: (data.thermaMesa?.cities ?? ["Durango", "Bayfield", "Ignacio"]).map((name) => ({
           name,
           listedCount: byPlace.get(name) ?? 0,
         })),

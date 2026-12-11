@@ -9,7 +9,7 @@ export const WEBSITE_ID = `${SITE}/#website`;
 export const PLACE_ID = `${SITE}/#region`;
 export const TAGLINE = "Geothermal heat, aerospace, and mountain founders across Southwest Colorado.";
 export const DESCRIPTION =
-  "Therma Mesa is the Colorado Startups region for Durango, Florida Mesa, Animas Valley, San Juan Basin, Pagosa Springs, and Bayfield.";
+  "Therma Mesa is the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.";
 
 const BUILT_BY: Node[] = [
   { "@type": "Organization", name: "Colorado Startups", url: "https://coloradostartups.org" },

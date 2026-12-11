@@ -103,11 +103,12 @@ export function loopBounds(ring: ReadonlyArray<readonly [number, number]> = THER
 
 export const CORRIDOR_PLACES = [
   "Durango",
+  "Bayfield",
+  "Ignacio",
   "Florida Mesa",
   "Animas Valley",
   "San Juan Basin",
   "Pagosa Springs",
-  "Bayfield",
 ] as const;
 
 export function rankBadge(region: RegionEntry = THERMA_MESA): string {

@@ -10,15 +10,16 @@ describe("region data (cs-regions.json)", () => {
   it("loads therma-mesa dynamically from data/cs-regions.json", () => {
     expect(ALL_REGIONS.length).toBe(6);
     expect(THERMA_MESA.id).toBe("therma-mesa");
-    expect(THERMA_MESA.cities).toEqual(["Durango", "Bayfield"]);
+    expect(THERMA_MESA.cities).toEqual(["Durango", "Bayfield", "Ignacio"]);
     expect(rankBadge()).toBe(`#${THERMA_MESA.activity.rank} of ${THERMA_MESA.activity.totalRegions}`);
-    expect(THERMA_MESA.geography.areaSqMi).toBe(71);
-    expect(THERMA_MESA.geography.spanMi).toBe(17.3);
-    expect(THERMA_MESA.geography.vsSiliconValley).toBe(0.75);
-    expect(THERMA_MESA.geography.roads.length).toBe(7);
-    expect(THERMA_MESA.geography.roads).toContain("CR 516");
+    expect(THERMA_MESA.geography.areaSqMi).toBe(98);
+    expect(THERMA_MESA.geography.spanMi).toBe(21.8);
+    expect(THERMA_MESA.geography.vsSiliconValley).toBe(1.03);
+    expect(THERMA_MESA.geography.roads.length).toBe(8);
+    expect(THERMA_MESA.geography.roads).toContain("CR 334");
+    expect(THERMA_MESA.geography.roads).toContain("CO-151 and CO-172");
     expect(THERMA_MESA.nearby).toContain("Pagosa Springs");
-    expect(THERMA_MESA_LOOP.geometry.coordinates[0].length).toBe(221);
+    expect(THERMA_MESA_LOOP.geometry.coordinates[0].length).toBe(320);
     const counts = fourWaySummary();
     expect(counts).toEqual([
       { label: "Startups", count: THERMA_MESA.counts.startups },
