@@ -23,6 +23,8 @@ const featuredIds = [
 const featured = featuredIds
   .map((id) => ANCHORS.find((a) => a.id === id))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
+const formatList = (items: readonly string[]) =>
+  items.length <= 2 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 ---
 <Base title="Therma Mesa | Southwest Colorado Startup Region" description={DESCRIPTION}>
   <section class="tm-hero" aria-labelledby="hero-title">
@@ -30,13 +32,13 @@ const featured = featuredIds
       <div class="tm-badges">
         <span class="tm-badge tm-badge--accent" data-rank-badge>Rank {rankBadge()}</span>
         <span class="tm-badge">{THERMA_MESA.geography.areaSqMi} sq mi ({THERMA_MESA.geography.vsSiliconValley}x Silicon Valley)</span>
-        <span class="tm-badge">Core cities: {THERMA_MESA.cities.join(" & ")}</span>
+        <span class="tm-badge">Core cities: {THERMA_MESA.cities.join(", ")}</span>
       </div>
       <h1 id="hero-title">Therma Mesa</h1>
       <p><strong>{TAGLINE}</strong></p>
       <p>
-        Therma Mesa is the Colorado Startups region anchored in <strong>Durango</strong> and <strong>Bayfield</strong>,
-        stretching across Florida Mesa, the Animas Valley, the San Juan Basin, and Pagosa Springs.
+        Therma Mesa is the Colorado Startups region anchored in <strong>Durango</strong>, <strong>Bayfield</strong>, and{" "}
+        <strong>Ignacio</strong>, stretching across Florida Mesa, the Animas Valley, the San Juan Basin, and Pagosa Springs.
       </p>
       <p class="meta">
         Corridor places: {CORRIDOR_PLACES.join(", ")}. Nearby: {THERMA_MESA.nearby.join(", ")}.
@@ -114,7 +116,7 @@ const featured = featuredIds
   <section class="tm-band" aria-labelledby="map-preview-title">
     <h2 id="map-preview-title">Southwest Colorado corridor</h2>
     <p>
-      The {THERMA_MESA.geography.areaSqMi} sq mi region loop links {THERMA_MESA.cities.join(" and ")} along{" "}
+      The {THERMA_MESA.geography.areaSqMi} sq mi region loop links {formatList(THERMA_MESA.cities)} along{" "}
       {THERMA_MESA.geography.roads.slice(0, 4).join(", ")}.
     </p>
     <CorridorMap />

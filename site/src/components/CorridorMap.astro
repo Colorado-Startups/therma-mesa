@@ -2,10 +2,10 @@
 import { ANCHORS } from "../lib/anchors";
 import { THERMA_MESA, THERMA_MESA_LOOP } from "../lib/region";
 
-// Regional extent across Durango/Florida Mesa/Bayfield, Pagosa Springs, and Telluride
+// Regional extent across Durango/Florida Mesa/Bayfield/Ignacio, Pagosa Springs, and Telluride
 const MIN_LON = -108.08;
 const MAX_LON = -106.92;
-const MIN_LAT = 37.1;
+const MIN_LAT = 37.02;
 const MAX_LAT = 38.02;
 const W = 800;
 const H = 440;
@@ -24,12 +24,14 @@ const loopPath =
 
 const durangoPt = THERMA_MESA_LOOP.properties.cityPoints.find((c) => c.name === "Durango") ?? { lon: -107.8741, lat: 37.2645 };
 const bayfieldPt = THERMA_MESA_LOOP.properties.cityPoints.find((c) => c.name === "Bayfield") ?? { lon: -107.5937, lat: 37.2346 };
+const ignacioPt = THERMA_MESA_LOOP.properties.cityPoints.find((c) => c.name === "Ignacio") ?? { lon: -107.6375, lat: 37.1178 };
 const pagosaPt = THERMA_MESA_LOOP.properties.townPoints.find((t) => t.name === "Pagosa Springs") ?? { lon: -107.0035, lat: 37.2634 };
 const telluridePt = THERMA_MESA_LOOP.properties.townPoints.find((t) => t.name === "Telluride") ?? { lon: -107.8182, lat: 37.9402 };
 
 const keyPoints = [
   { name: "Durango", lat: durangoPt.lat, lon: durangoPt.lon, role: "core" },
   { name: "Bayfield", lat: bayfieldPt.lat, lon: bayfieldPt.lon, role: "core" },
+  { name: "Ignacio", lat: ignacioPt.lat, lon: ignacioPt.lon, role: "core" },
   { name: "Florida Mesa", lat: 37.21, lon: -107.76, role: "corridor" },
   { name: "Animas Valley", lat: 37.36, lon: -107.84, role: "corridor" },
   { name: "Pagosa Springs", lat: pagosaPt.lat, lon: pagosaPt.lon, role: "nearby" },
@@ -41,8 +43,8 @@ const keyPoints = [
     <title id="corridor-map-title">Therma Mesa Southwest Colorado Corridor Map</title>
     <desc id="corridor-map-desc">
       Census road-traced {THERMA_MESA.geography.areaSqMi} sq mi loop ({THERMA_MESA.geography.roads.length} corridors,{" "}
-      {vertexCount} unique vertices) spanning from Durango toward Bayfield along US-160 and CR 516, with Florida Mesa,
-      Animas Valley, Pagosa Springs, and Telluride marked.
+      {vertexCount} unique vertices) bounding Durango, Bayfield, and Ignacio along {THERMA_MESA.geography.roads.join(", ")},
+      with Florida Mesa, Animas Valley, Pagosa Springs, and Telluride marked.
     </desc>
 
     <rect x="0" y="0" width={W} height={H} rx="12" fill="#E8F9E7" stroke="#001970" stroke-width="2" />
@@ -63,7 +65,7 @@ const keyPoints = [
       stroke-dasharray="4 4"
     />
 
-    <!-- Exact 221-coordinate (220-vertex) Census road-traced Therma Mesa polygon (website@15d8dd94) -->
+    <!-- Exact 320-coordinate (319-vertex) Census road-traced Therma Mesa polygon (website@73c9f098) -->
     <path
       d={loopPath}
       fill="#75E07C"
@@ -84,7 +86,7 @@ const keyPoints = [
         const x = px(p.lon);
         const y = py(p.lat);
         const isCore = p.role === "core";
-        const dy = p.name === "Florida Mesa" ? 22 : p.name === "Bayfield" ? 19 : -12;
+        const dy = p.name === "Florida Mesa" || p.name === "Ignacio" ? 20 : -12;
         return (
           <g>
             <circle cx={x} cy={y} r={isCore ? 7.5 : 5.5} fill={isCore ? "#75E07C" : "#001970"} stroke="#001970" stroke-width="2.5" />
