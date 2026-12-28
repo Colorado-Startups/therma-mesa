@@ -16,7 +16,7 @@ body:
   - type: textarea
     id: why
     attributes:
-      label: Why it makes Therma Caldera better
+      label: Why it makes Therma Mesa better
       description: Who it helps, or which gap or weakness it addresses in Southwest Colorado.
     validations:
       required: true

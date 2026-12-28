@@ -1,0 +1,61 @@
+name: wiki
+
+# Mirrors wiki/ into the repo's GitHub wiki (<repo>.wiki.git).
+# Note: in GitHub Settings > Features, create the first Wiki page once and keep
+# "Restrict editing to collaborators only" enabled so every change arrives by PR.
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**", ".github/workflows/wiki.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  wiki:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Mirror wiki/ into the wiki
+        env:
+          WIKI_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/wiki"
+          if [ ! -f "$src/Home.md" ]; then
+            echo "::error::wiki/Home.md is missing; refusing to publish"
+            exit 1
+          fi
+          dest="$RUNNER_TEMP/wiki"
+          # shellcheck disable=SC2016
+          helper='!f() { if [ "$1" = get ]; then printf "username=x-access-token\npassword=%s\n" "$WIKI_TOKEN"; fi; }; f'
+          if ! git -c credential.helper="$helper" clone --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.wiki.git" "$dest"; then
+            echo "::error::could not clone the wiki; turn it on and create its first page once in the web UI"
+            exit 1
+          fi
+          cd "$dest"
+          git config credential.helper "$helper"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --quiet --ignore-unmatch -- .
+          cp -R "$src/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki already matches wiki/ at $GITHUB_SHA." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit --quiet -m "Publish wiki/ from $GITHUB_REPOSITORY@$GITHUB_SHA"
+          git push --quiet origin HEAD
+          echo "Published wiki/ at $GITHUB_SHA to the wiki." | tee -a "$GITHUB_STEP_SUMMARY"

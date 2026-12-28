@@ -11,7 +11,7 @@ flowchart LR
   M --> W["Deploy thermacaldera.co"]
 ```
 
-Therma Caldera is open to everyone. Corrections, sources, organisations, tooling fixes and good questions all count. You do not need to be an engineer to help.
+Therma Mesa is open to everyone. Corrections, sources, organisations, tooling fixes and good questions all count. You do not need to be an engineer to help.
 
 ## Ways to help
 
@@ -38,4 +38,4 @@ Issues labelled `good first issue` are a good place to start.
 
 ## Who decides
 
-Paul (`@paul-co-startups`), founder of Colorado Startups, sets the product and the vision. The maintainers review and merge. A pull request merges when the required checks (`ci / ci-ok` and `DCO`) pass and a maintainer has read the whole diff. Disagreement goes to a [Discussion](https://github.com/Colorado-Startups/therma-caldera/discussions), and Paul makes the final call on product and vision.
+Paul (`@paul-co-startups`), founder of Colorado Startups, sets the product and the vision. The maintainers review and merge. A pull request merges when the required checks (`ci / ci-ok` and `DCO`) pass and a maintainer has read the whole diff. Disagreement goes to a [Discussion](https://github.com/Colorado-Startups/therma-mesa/discussions), and Paul makes the final call on product and vision.
