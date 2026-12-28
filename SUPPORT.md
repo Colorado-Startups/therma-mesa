@@ -1,6 +1,6 @@
 # Support
 
-Therma Caldera is the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Pagosa Springs and Southwest Colorado, and the substance and anchors repo for [thermacaldera.co](https://thermacaldera.co) (the site and `/mcp` endpoint build from `Colorado-Startups/website`). Help here covers region data, anchors, and tooling.
+Therma Mesa is the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Pagosa Springs and Southwest Colorado, and the substance and anchors repo for [thermacaldera.co](https://thermacaldera.co) (the site and `/mcp` endpoint build from `Colorado-Startups/website`). Help here covers region data, anchors, and tooling.
 
 ```mermaid
 flowchart LR
@@ -12,8 +12,8 @@ flowchart LR
 
 | You have | Go to |
 | --- | --- |
-| A question | [Discussions](https://github.com/Colorado-Startups/therma-caldera/discussions), in Q&A |
-| An idea | [Discussions](https://github.com/Colorado-Startups/therma-caldera/discussions), in Ideas |
+| A question | [Discussions](https://github.com/Colorado-Startups/therma-mesa/discussions), in Q&A |
+| An idea | [Discussions](https://github.com/Colorado-Startups/therma-mesa/discussions), in Ideas |
 | A claim that is wrong or now verifiable | The **Claim correction** issue form. Bring the source |
 | An organisation that belongs on the map | The **Add your organisation** issue form, with a public source |
 | A page that is hard to see, hear, read or use | The **Accessibility problem** issue form |

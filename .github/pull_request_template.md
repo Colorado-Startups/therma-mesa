@@ -5,7 +5,7 @@
 ## Claims and prose checklist
 
 - [ ] Every new regional or factual claim links to a public `https` source with its read date
-- [ ] Zero em dashes and zero spaced en dashes anywhere
+- [ ] Zero em dashes and zero en dashes anywhere
 - [ ] No hedged source was set as an exact number in display type
 - [ ] No status verb drifted under compression
 
