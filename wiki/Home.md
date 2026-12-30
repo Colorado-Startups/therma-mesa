@@ -1,6 +1,6 @@
 # Therma Mesa Wiki
 
-Welcome to the community wiki for **Therma Mesa** (formerly Therma Caldera), the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.
+Welcome to the community wiki for **Therma Mesa**, the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.
 
 ```mermaid
 flowchart LR

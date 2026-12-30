@@ -1,6 +1,6 @@
 # Support
 
-Therma Mesa is the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Pagosa Springs and Southwest Colorado, and the substance and anchors repo for [thermacaldera.co](https://thermacaldera.co) (the site and `/mcp` endpoint build from `Colorado-Startups/website`). Help here covers region data, anchors, and tooling.
+Therma Mesa is the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Pagosa Springs and Southwest Colorado, and the substance and anchors repo for [thermamesa.co](https://thermamesa.co) (the site and `/mcp` endpoint build from `Colorado-Startups/website`). Help here covers region data, anchors, and tooling.
 
 ```mermaid
 flowchart LR

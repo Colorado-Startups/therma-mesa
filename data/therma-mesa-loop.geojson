@@ -3,10 +3,10 @@
   "features": [
     {
       "type": "Feature",
-      "id": "therma-caldera",
+      "id": "therma-mesa",
       "properties": {
-        "id": "therma-caldera",
-        "name": "Therma Caldera",
+        "id": "therma-mesa",
+        "name": "Therma Mesa",
         "cities": [
           "Durango",
           "Bayfield",

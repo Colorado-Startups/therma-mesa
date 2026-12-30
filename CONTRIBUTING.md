@@ -8,7 +8,7 @@ flowchart LR
   K -- red --> C
   K -- green --> R["A maintainer reads the whole diff"]
   R --> M["Squash merge"]
-  M --> W["Deploy thermacaldera.co"]
+  M --> W["Deploy thermamesa.co"]
 ```
 
 Therma Mesa is open to everyone. Corrections, sources, organisations, tooling fixes and good questions all count. You do not need to be an engineer to help.

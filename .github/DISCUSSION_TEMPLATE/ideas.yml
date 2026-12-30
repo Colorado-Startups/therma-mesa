@@ -10,7 +10,7 @@ body:
     id: idea
     attributes:
       label: The idea
-      description: What would change in the region data, thermacaldera.co, /mcp, or the tooling?
+      description: What would change in the region data, thermamesa.co, /mcp, or the tooling?
     validations:
       required: true
   - type: textarea
