@@ -4,7 +4,7 @@ Instructions for every coding agent in this repository. They bind agents exactly
 
 | Topic | Rule |
 | --- | --- |
-| What this repo is | `Colorado-Startups/therma-mesa`, the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs, holding regional substance and anchors (live site currently at [thermamesa.co](https://thermamesa.co) until coordinated cutover to `thermamesa.co` in `Colorado-Startups/website`) |
+| What this repo is | `Colorado-Startups/therma-mesa`, the Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs, holding regional substance and anchors (live site at [thermamesa.co](https://thermamesa.co)) |
 | Joint open-source project | [Colorado-Startups/geothermal-reactor](https://github.com/Colorado-Startups/geothermal-reactor) ([Board #70](https://github.com/orgs/Colorado-Startups/projects/70)): universal modular Geothermal Reactor (`GeoCore`: Pod, Stack, Plant) |
 | Core and nearby places | Core cities: `Durango`, `Bayfield`, and `Ignacio`. Nearby: `Pagosa Springs`, `Cortez`, `Mancos`, `Dolores`, `Telluride`, `Mountain Village`, `Silverton`, `Ouray`, `Ridgway`, `Rico` |
 | Next work | [Board #26](https://github.com/orgs/Colorado-Startups/projects/26). Bugs and quick fixes are off-board issues; larger work is tracked as board items |

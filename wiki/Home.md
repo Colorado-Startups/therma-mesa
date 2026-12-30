@@ -5,7 +5,7 @@ Welcome to the community wiki for **Therma Mesa**, the Colorado Startups region 
 ```mermaid
 flowchart LR
   TM["Therma Mesa<br/>Corridor &amp; Anchors"] --> GR["Geothermal Reactor<br/>GeoCore: Pod / Stack / Plant"]
-  TM --> WEB["Live Site &amp; /mcp<br/>(cutover to thermamesa.co tracked)"]
+  TM --> WEB["thermamesa.co &amp; /mcp"]
 ```
 
 ## Navigation
