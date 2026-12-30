@@ -1,5 +1,5 @@
 name: Accessibility problem
-description: Something on thermacaldera.co is hard to see, hear, read or use.
+description: Something on thermamesa.co is hard to see, hear, read or use.
 title: "[a11y] "
 labels: ["accessibility"]
 type: Task
@@ -8,7 +8,7 @@ body:
     id: page
     attributes:
       label: Page
-      placeholder: https://thermacaldera.co/
+      placeholder: https://thermamesa.co/
     validations: { required: true }
   - type: textarea
     id: problem

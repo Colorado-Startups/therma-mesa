@@ -4,14 +4,14 @@
 | --- | --- |
 | Preferred | [GitHub private vulnerability reporting](https://github.com/Colorado-Startups/therma-mesa/security/advisories/new) |
 | Email | info@coloradostartups.org |
-| Machine-readable | [`/.well-known/security.txt`](https://thermacaldera.co/.well-known/security.txt) (RFC 9116) |
+| Machine-readable | [`/.well-known/security.txt`](https://thermamesa.co/.well-known/security.txt) (RFC 9116) |
 | Never | A public issue |
 
 No bounty. Acknowledgement within seven days is the goal.
 
 ## Risks
 
-Therma Mesa (`Colorado-Startups/therma-mesa`) is public documentation and region data (`thermacaldera.co`, built from `Colorado-Startups/website`): no user accounts, data-storing forms, or user credentials in normal operation.
+Therma Mesa (`Colorado-Startups/therma-mesa`) is public documentation and region data (`thermamesa.co`, built from `Colorado-Startups/website`): no user accounts, data-storing forms, or user credentials in normal operation.
 
 | Realistic risk, in order | Guard |
 | --- | --- |

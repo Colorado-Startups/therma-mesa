@@ -1,10 +1,10 @@
 # Therma Mesa
 
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.10.0/dist/crests/therma-caldera-512.png" alt="Therma Mesa crest (temporary therma-caldera asset during rename)" width="72">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v6.1.0/dist/crests/therma-mesa-512.png" alt="Therma Mesa crest" width="72">
 
-The Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs (formerly Therma Caldera).
+The Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Animas Valley, San Juan Basin, and Pagosa Springs.
 
-[![Map of Therma Mesa](https://coloradostartups.org/maps/therma-caldera.svg)](https://coloradostartups.org/regions/therma-caldera/)
+[![Map of Therma Mesa](https://coloradostartups.org/maps/therma-mesa.svg)](https://coloradostartups.org/regions/therma-mesa/)
 
 ## Joint Open-Source Project: Geothermal Reactor
 
@@ -21,28 +21,26 @@ The Colorado Startups region for Durango, Bayfield, Ignacio, Florida Mesa, Anima
 
 | Metric | Value | Link |
 | --- | --- | --- |
-| Footprint | 98 sq mi (1.03x Silicon Valley, 21.8 mi span, 8 corridors; live in `coloradostartups.org/data/regions.json`) | [coloradostartups.org/regions/therma-caldera/](https://coloradostartups.org/regions/therma-caldera/) |
-| Core cities | Durango, Bayfield, Ignacio | [Map view](https://thermacaldera.co/map/) |
+| Footprint | 98 sq mi (1.03x Silicon Valley, 21.8 mi span, 8 corridors; live in `coloradostartups.org/data/regions.json`) | [coloradostartups.org/regions/therma-mesa/](https://coloradostartups.org/regions/therma-mesa/) |
+| Core cities | Durango, Bayfield, Ignacio | [Map view](https://thermamesa.co/map/) |
 | Corridor and nearby | Florida Mesa, Animas Valley, San Juan Basin, Pagosa Springs, Telluride | [Board #26](https://github.com/orgs/Colorado-Startups/projects/26) |
-| Website | `thermacaldera.co` (migration back to `thermamesa.co` tracked on Board #26) | [https://thermacaldera.co](https://thermacaldera.co) |
-| Site runtime | Shared `@cs/region` compiler (live slug `therma-caldera` until coordinated cutover) | [website/sites/therma-caldera](https://github.com/Colorado-Startups/website/tree/main/sites/therma-caldera) |
-| MCP endpoint | `/mcp` (Streamable HTTP) | [https://thermacaldera.co/ai/](https://thermacaldera.co/ai/) |
+| Website | `thermamesa.co` (`thermacaldera.co` 302-redirects here per Decision 152) | [https://thermamesa.co](https://thermamesa.co) |
+| Site runtime | Shared `@cs/region` compiler | [website/sites/therma-mesa](https://github.com/Colorado-Startups/website/tree/main/sites/therma-mesa) |
+| MCP endpoint | `/mcp` (Streamable HTTP) | [https://thermamesa.co/ai/](https://thermamesa.co/ai/) |
 | Project board | Board #26 ("Therma Mesa") | [Colorado Startups Project #26](https://github.com/orgs/Colorado-Startups/projects/26) |
 | Wiki & Discussions | Visual wiki mirrored by `.github/workflows/wiki.yml` | [Wiki](https://github.com/Colorado-Startups/therma-mesa/wiki) and [Discussions](https://github.com/Colorado-Startups/therma-mesa/discussions) |
-| Prism palette | Light-only Brand v5.10.0 `#75E07C` + `#001970` navy floor | [Brand guide](https://colorado-startups.github.io/brand/) |
-| Hero Agents | Colorado Startups keepers and Colympus teammates on `thermacaldera.co` are Hero Agents powered by AI and run by Colorado Startups, with human review | [`brand@v5.10.0` (Decision 147)](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) |
+| Prism palette | Light-only Brand v6.1.0 `#75E07C` + `#001970` navy floor | [Brand guide](https://colorado-startups.github.io/brand/) |
+| Hero Agents | Colorado Startups keepers and Colympus teammates on `thermamesa.co` are Hero Agents powered by AI and run by Colorado Startups, with human review | [`brand@v6.1.0` (Decisions 147, 152, and 153)](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0) |
 | License | `CC0-1.0` | [LICENSE](LICENSE) |
-
-> **Rename note (`2026-12-27`):** This repository is renamed from `therma-caldera` back to **`Colorado-Startups/therma-mesa`**. Upstream assets (`brand` crest filename, `coloradostartups.org` route, `website/sites/therma-caldera`, `data/therma-caldera-loop.geojson`, and `thermacaldera.co`) stay at their live working URLs until the coordinated cutover tracked on [Board #26](https://github.com/orgs/Colorado-Startups/projects/26) and off-board issues.
 
 ## Data and site pipeline
 
 ```mermaid
 flowchart LR
-  TM["Colorado-Startups/therma-mesa<br/>Doctrine &amp; data/"] --> Web["Colorado-Startups/website<br/>region/ + sites/therma-caldera/"]
+  TM["Colorado-Startups/therma-mesa<br/>Doctrine &amp; data/"] --> Web["Colorado-Startups/website<br/>region/ + sites/therma-mesa/"]
   Hubs["6 Data Hubs + D1"] --> Web
   Web --> CI["deploy-gate + Workers"]
-  CI --> SITE["Live site + /mcp (cutover to thermamesa.co tracked)"]
+  CI --> SITE["thermamesa.co + /mcp"]
 ```
 
 ## Contributing and governance

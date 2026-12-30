@@ -4,7 +4,7 @@ body:
     id: question
     attributes:
       label: Your question
-      description: About Therma Mesa, thermacaldera.co, /mcp, or how to contribute.
+      description: About Therma Mesa, thermamesa.co, /mcp, or how to contribute.
     validations:
       required: true
   - type: textarea

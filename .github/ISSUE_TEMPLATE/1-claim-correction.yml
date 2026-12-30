@@ -7,14 +7,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this when a fact or number on thermacaldera.co or in the repo data
+        Use this when a fact or number on thermamesa.co or in the repo data
         needs correction or a verified public source.
   - type: input
     id: location
     attributes:
       label: Page or file
-      description: The page URL on thermacaldera.co or file path in this repository.
-      placeholder: https://thermacaldera.co/
+      description: The page URL on thermamesa.co or file path in this repository.
+      placeholder: https://thermamesa.co/
     validations: { required: true }
   - type: dropdown
     id: new-status

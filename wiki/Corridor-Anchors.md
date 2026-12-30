@@ -2,7 +2,7 @@
 
 Therma Mesa covers a 98 sq mi loop across Durango, Bayfield, and Ignacio, with nearby corridor towns including Pagosa Springs, Cortez, Mancos, Dolores, Telluride, Mountain Village, Silverton, Ouray, Ridgway, and Rico.
 
-Canonical verified data lives in [`data/anchors.json`](https://github.com/Colorado-Startups/therma-mesa/blob/main/data/anchors.json) and [`data/therma-caldera-loop.geojson`](https://github.com/Colorado-Startups/therma-mesa/blob/main/data/therma-caldera-loop.geojson) (paths kept stable until coordinated cutover with `Colorado-Startups/website`).
+Canonical verified data lives in [`data/anchors.json`](https://github.com/Colorado-Startups/therma-mesa/blob/main/data/anchors.json) and [`data/therma-mesa-loop.geojson`](https://github.com/Colorado-Startups/therma-mesa/blob/main/data/therma-mesa-loop.geojson).
 
 ## Highlighted geothermal and regional anchors
 
